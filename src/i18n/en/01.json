@@ -1,7 +1,6 @@
 {
   "nav": {
     "dashboard": "Executive Dashboard",
-    "sales": "PI & orders",
     "booking": "Booking Management",
     "tracking": "Tracking",
     "payment": "Payment Management",
@@ -373,44 +372,6 @@
       "reason": "Reason",
       "on": "Date"
     }
-  },
-  "sales": {
-    "sub": "Finance opens the PI (PI no. · REF · customer · amount). Sales no longer enter data. Credit terms are set on the Booking page.",
-    "new": "New order",
-    "order": "Order",
-    "searchPh": "Search PI, PO, customer, country…",
-    "pendingText": "This page is a provisional design for reviewing the proposed workflow. Fields, statuses and business rules are not finalised.",
-    "formPending": "Provisional form — field list awaiting confirmation",
-    "closedNote": "This export record is Closed and kept for history and dashboard reporting. It is read-only.",
-    "noThbField": "Sales value in THB is not entered here; THB amounts are derived from bank receipts in Payment Management.",
-    "linkedBookings": "Linked bookings",
-    "linkedPayment": "Linked payment",
-    "noBooking": "No booking yet.",
-    "sentToBooking": "This PI has been sent to Booking. Changes you save here update Booking automatically.",
-    "bookedNote": "Booking created ({n}). Changes you save here update Booking automatically.",
-    "view": {
-      "active": "In progress",
-      "cancelled": "Cancelled",
-      "closed": "Closed"
-    },
-    "progress": "Progress",
-    "newSub": "Enter the order once the customer has confirmed it.",
-    "cancelPI": "Cancel PI",
-    "cancelledTitle": "This PI was cancelled.",
-    "cancelledInfo": "Reason: {reason} · by {by} · {at}",
-    "orderInfo": "Order information",
-    "onlyPIRequired": "Only the PI number is required — save what you have and complete the rest later.",
-    "recordedBy": "Recorded by {by}",
-    "saveSend": "Save & send to Booking",
-    "savedSent": "Saved — the PI is now on the Booking page.",
-    "cancelled": "PI cancelled.",
-    "confirmCancel": "Cancel this PI",
-    "cancelMsg": "The PI will be marked as cancelled and removed from the Booking queue. It stays in the system for history.",
-    "cancelHasBooking": "A booking already exists for this PI — inform Shipping so they can cancel it with the carrier.",
-    "cancelHasPayment": "USD {n} has already been received for this PI — inform Finance.",
-    "cancelReason": "Reason for cancellation",
-    "cancelPh": "e.g. customer postponed the order",
-    "errBelowPaid": "Lower than the {n} USD already received for this PI"
   },
   "booking": {
     "sub": "Bookings, shipping information and containers linked to PI.",
