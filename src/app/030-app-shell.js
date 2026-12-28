@@ -1,4 +1,4 @@
-    var ae = ee(ve()), m2 = { dashboard: "dashboard", loadcal: "calendar", sales: "fileText", ready: "clock", booking: "container", trading: "building", pickup: "truck", shipment: "anchor", tracking: "ship", payment: "wallet", users: "users", admin: "settings" };
+    var ae = ee(ve()), m2 = { dashboard: "dashboard", loadcal: "calendar", ready: "clock", booking: "container", trading: "building", pickup: "truck", shipment: "anchor", tracking: "ship", payment: "wallet", users: "users", admin: "settings" };
     function kf() {
       let { lang: e, setLang: t, t: a } = J();
       return (0, ae.jsx)("div", { className: "lang", role: "group", "aria-label": a("common.language"), children: ["th", "en"].map((n) => (0, ae.jsx)("button", { type: "button", className: e === n ? "on" : "", onClick: () => t(n), children: n.toUpperCase() }, n)) });
@@ -9,7 +9,7 @@
     function Qf() {
       let { page: e, user: t, go: a, logout: n, reset: o, exitDemo: i, toasts: s, toast: l, data: c, rev: r } = de(), { t: d, fmtDate: p, lang: m, setLang: u } = J(), [h, b] = (0, Ql.useState)(false), [y, f] = (0, Ql.useState)(false), [g, v] = (0, Ql.useState)(false), [A, S] = (0, Ql.useState)(false), C = Qv(c);
       if (!t || e === "login") return (0, ae.jsxs)(ae.Fragment, { children: [(0, ae.jsx)(vf, {}), (0, ae.jsx)(D0, { list: s })] });
-      let k = { dashboard: Of, loadcal: jf, sales: Uf, ready: Mf, booking: od, trading: d0, pickup: If, shipment: Ff, tracking: _f, payment: Yf, users: Vf, admin: Kf }[e];
+      let k = { dashboard: Of, loadcal: jf, ready: Mf, booking: od, trading: d0, pickup: If, shipment: Ff, tracking: _f, payment: Yf, users: Vf, admin: Kf }[e];
       return (0, ae.jsxs)("div", { className: Z("shell", g && "nav-open"), children: [g && (0, ae.jsx)("div", { className: "nav-scrim", onClick: () => {
         v(false), f(false);
       } }), (0, ae.jsxs)("aside", { className: Z("side", y && "lang-open"), children: [(0, ae.jsx)(Nf, { small: true }), (0, ae.jsx)("nav", { children: Kc(t.role).map((E) => (0, ae.jsxs)("button", { type: "button", className: Z("nav", e === E && "on"), onClick: () => {
