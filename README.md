@@ -7,7 +7,7 @@ Booking Management, บันทึกการขนส่ง, ติดตา�
 
 ## โครงสร้าง
 - `src/app/` โค้ดของระบบ แบ่งเป็นไฟล์ตามหน้าและส่วนกลาง เรียงตามเลขหน้าไฟล์ (build รวมตามลำดับ)
-  - `page-*.js` หน้าจอแต่ละหน้า: dashboard, loadcal, ready, pickup, booking-trading, intake, shipment, tracking, payment, users, admin, sales
+  - `page-*.js` หน้าจอแต่ละหน้า: dashboard, loadcal, ready, pickup, booking-trading, intake, shipment, tracking, payment, users, admin
   - `core-data-calc-*.js` ข้อมูลตั้งต้นและการคำนวณ, `store.js` การเก็บข้อมูล, `kit.js` / `icons.js` / `ui-*.js` ส่วนประกอบหน้าจอ
   - `app-shell.js` เมนูและโครงหน้า, `main.js` จุดเริ่มต้น
 - `src/i18n/th/`, `src/i18n/en/` ข้อความภาษาไทย / อังกฤษ (build รวมเป็นชุดเดียว)
