@@ -307,7 +307,8 @@
     "lateHint": "{n} days later than {d}: executives will see it as delayed. You can add a note.",
     "lateDone": "{n} days later than {d}: press \"Change\" to add a note",
     "estArr": "Estimated arrival {d}. Enter the real date if known",
-    "afterEtd": "Can be confirmed from ETD"
+    "afterEtd": "Can be confirmed from ETD",
+    "apiNone": "No containers selected"
   },
   "shipment": {
     "sub": "Shipping's work: choose tracking, enter ATD / ATA and confirm B/L — the Tracking page is for viewing",
@@ -379,7 +380,8 @@
       "multi": "This booking is split over {n} vessels",
       "full": "Open the full form",
       "late": "{n} days later than {d}"
-    }
+    },
+    "byApi": "From API"
   },
   "trading": {
     "sub": "TRADING customers' bookings · own folder and Sheet · check against the booking sheet and save, that is all · totals go to the executive dashboard",
