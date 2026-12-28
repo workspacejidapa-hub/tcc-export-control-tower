@@ -481,7 +481,8 @@
       "hint": "PI / REF from the bank",
       "hintHelp": "If known, the customer and invoice are picked for you",
       "hintPh": "e.g. 510082379 or 3742",
-      "rateReq": "Required for USD"
+      "rateReq": "Required for USD",
+      "acc": "Account"
     },
     "st": {
       "paid": "Paid",
@@ -587,7 +588,11 @@
       "sumAct": "Total THB actual",
       "feeThb": "Less bank fee",
       "net": "Net to account",
-      "note": "Agreed rate comes from the invoice file (EXCHANGE_RATE, EXCHANGE_DATE). Actual rate is the bank's rate on the day received. A negative difference means less THB than agreed."
+      "note": "Agreed rate comes from the invoice file (EXCHANGE_RATE, EXCHANGE_DATE). Actual rate is the bank's rate on the day received. A negative difference means less THB than agreed.",
+      "cutUsd": "Applied (USD)",
+      "fcdNet": "Net USD into FCD",
+      "secThb": "Converted to THB",
+      "secFcd": "Kept in FCD (USD)"
     },
     "errFuture": "Received date cannot be after today",
     "errRate": "USD money needs the bank's rate",
@@ -623,6 +628,11 @@
     "voided": "Receipt cancelled",
     "dueToday": "Due today",
     "inN": "in {n} days",
-    "impShort": "The file covers less than 20 days, so missing invoices were not checked"
+    "impShort": "The file covers less than 20 days, so missing invoices were not checked",
+    "accThb": "converted to THB",
+    "accFcd": "kept in USD",
+    "errAcc": "Choose the receiving account",
+    "errFcdCur": "FCD accounts take USD only",
+    "fcdNoRate": "FCD keeps USD; no rate needed"
   }
 }
