@@ -1,0 +1,15 @@
+    var da = ee(ve()), hS = ["cutoff", "notReady", "noBox", "overweight", "rollover", "other", "cancel"], Ef = (e) => true, Ja = (e) => (e.misses || [])[(e.misses || []).length - 1];
+    function Kv({ b: e, onClose: t }) {
+      let { update: a, toast: n, user: o, data: i } = de(), { t: s } = J(), [l, c] = (0, Rf.useState)(""), [r, d] = (0, Rf.useState)(""), p = l ? l === "other" && !r.trim() ? s("booking.miss.noteNeeded") : "" : s("booking.miss.pick"), m = () => {
+        var y;
+        if (p || !l) return;
+        let u = l === "cancel";
+        a((f) => {
+          let g = f.bookings.find((v) => v.bookingNo === e.bookingNo);
+          g && (g.misses = [...g.misses || [], { at: Pe(), by: o.id, reason: l, note: r.trim() || void 0, prev: { bookingNo: g.bookingNo, vessel: g.vessel, voyage: g.voyage, etd: g.etd, eta: g.eta, cutOff: g.cutOff, shippingLineId: g.shippingLineId, containers: g.containers.length } }], g.record = u ? "closed" : "rebook");
+        }, { module: "booking", ref: e.bookingNo, activity: u ? "Export cancelled \u2014 job closed" : "Missed vessel \u2014 moved to re-booking", prev: { record: "active" }, next: { record: u ? "closed" : "rebook", reason: l, note: r.trim() || void 0 }, related: e.pis.join(", ") }), n(s(u ? "booking.miss.closedToast" : "booking.miss.movedToast", { b: e.bookingNo }));
+        let [h, b] = (e.intakeKey || "").split("|");
+        h && i.intakeLive !== false && ql([[wt(ne()), h, b, ((y = (i.intake || []).find((f) => f.pi === h && f.ref.toUpperCase() === b)) == null ? void 0 : y.rev) || "rev0", s(u ? "booking.miss.histCancel" : "booking.miss.histMove"), e.bookingNo, s("booking.miss.r." + l), "", [r.trim(), s("booking.editNote", { by: o.name })].filter(Boolean).join(", ")]], Sn(e.kind)).catch(() => n(s("booking.sheetFail"), "warn")), t();
+      };
+      return (0, da.jsxs)(rt, { open: true, size: "sm", title: s("booking.miss.title"), sub: s("booking.miss.sub", { b: e.bookingNo }), onClose: t, footer: (0, da.jsxs)(da.Fragment, { children: [(0, da.jsx)(ie, { kind: "ghost", onClick: t, children: s(l === "cancel" ? "common.close" : "common.cancel") }), (0, da.jsx)(ie, { kind: l === "cancel" ? "danger" : "primary", icon: "check", id: "mm-save", disabled: !!p, onClick: m, children: s(l === "cancel" ? "booking.miss.doClose" : "booking.miss.doMove") })] }), children: [(0, da.jsx)("div", { className: "mm-list", children: hS.map((u) => (0, da.jsxs)("label", { className: Z("mm-opt", l === u && "on", u === "cancel" && "mm-cancel"), children: [(0, da.jsx)("input", { type: "radio", name: "mm", checked: l === u, onChange: () => c(u) }), " ", (0, da.jsx)("span", { children: s("booking.miss.r." + u) })] }, u)) }), l === "cancel" && (0, da.jsx)("p", { className: "fine err", children: s("booking.miss.cancelNote") }), (0, da.jsx)($, { label: s("booking.miss.note"), required: l === "other", children: (0, da.jsx)("input", { id: "mm-note", value: r, onChange: (u) => d(u.target.value), placeholder: s("booking.miss.notePh") }) })] });
+    }
