@@ -265,3 +265,12 @@
 .py-drop{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:8px 0}
 .py-mv{display:inline-flex;gap:8px;align-items:center}.py-mv select{max-width:260px}
 .alloc-totals input.alloc-in{width:140px;text-align:right}
+.py-cust{display:flex;align-items:baseline;gap:10px;margin:-4px 0 10px;font-size:16px}.py-cust b{font-weight:600}.py-cust span{font-size:13px}
+.py-dt th{font-size:12px;color:var(--ink3);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.py-dt th.r{text-align:right}
+.py-dt small.d,.py-rep small.d{display:block;font-size:11px;color:var(--ink3)}
+.py-rep td{vertical-align:top}.py-rep tr.py-first td{border-top:1px solid var(--line2)}
+.py-net{display:flex;flex-direction:column;gap:4px;align-self:flex-end;width:360px;max-width:100%;margin:10px 0 0 auto;font-size:13px}
+.py-net div{display:flex;justify-content:space-between;gap:16px}.py-net .tot{border-top:1px solid var(--line2);padding-top:4px;font-size:14px}.py-net b{font-weight:600}
+.py-stage{padding:18px}.py-scale{transform-origin:top left;width:1123px}
+.py-a4{width:1123px;margin:0}
+@media print{.py-scale{transform:none!important}.py-stage>div{width:auto!important;height:auto!important}}
