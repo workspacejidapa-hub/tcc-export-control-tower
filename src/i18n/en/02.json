@@ -480,7 +480,8 @@
       "rateHint": "From the bank, if given",
       "hint": "PI / REF from the bank",
       "hintHelp": "If known, the customer and invoice are picked for you",
-      "hintPh": "e.g. 510082379 or 3742"
+      "hintPh": "e.g. 510082379 or 3742",
+      "rateReq": "Required for USD"
     },
     "st": {
       "paid": "Paid",
@@ -501,7 +502,8 @@
       "amount": "Amount",
       "credit": "Credit",
       "fromRc": "From receipts",
-      "openInv": "Open invoices"
+      "openInv": "Open invoices",
+      "matched": "Matched invoices"
     },
     "pendingHelp": "Money the bank reported whose customer is not known yet. Click one to match it.",
     "pendingEmpty": "Nothing to match",
@@ -586,6 +588,41 @@
       "feeThb": "Less bank fee",
       "net": "Net to account",
       "note": "Agreed rate comes from the invoice file (EXCHANGE_RATE, EXCHANGE_DATE). Actual rate is the bank's rate on the day received. A negative difference means less THB than agreed."
-    }
+    },
+    "errFuture": "Received date cannot be after today",
+    "errRate": "USD money needs the bank's rate",
+    "rateWarnT": "Rate differs from the agreed rate by more than 5%",
+    "rateWarn": "Invoice {pi}: agreed {a}, entered {b} ({n}% apart). Please check.",
+    "dupT": "Possible duplicate",
+    "dupMsg": "{id} from {r}, {a}, on the same day already exists (by {by}). Record this one too?",
+    "dupOk": "Not a duplicate, save",
+    "edited": "Receipt updated",
+    "editTitle": "Edit receipt {id}",
+    "tab": {
+      "inv": "Invoices",
+      "rc": "Receipts"
+    },
+    "rcHit": "Not in invoices, but {n} receipts match. Click to view",
+    "rcSearchPh": "Search remitter, customer, amount, receipt no., PI…",
+    "rcSt": {
+      "active": "Active",
+      "void": "Cancelled",
+      "credit": "{n} left",
+      "done": "Fully matched"
+    },
+    "by": "Recorded by",
+    "noAlloc": "Not matched to any invoice",
+    "leftIsCredit": "{n} left, kept as customer credit",
+    "leftIsPending": "Customer unknown; {n} is in money to match",
+    "void": "Cancel receipt",
+    "voidWhy": "Reason",
+    "voidWhyPh": "e.g. recorded twice, bank error",
+    "voidWhyReq": "Give a reason (3+ characters)",
+    "voidHelp": "Matched amounts go back to outstanding. The row stays in the Sheet with the reason.",
+    "voidOk": "Confirm cancel",
+    "voided": "Receipt cancelled",
+    "dueToday": "Due today",
+    "inN": "in {n} days",
+    "impShort": "The file covers less than 20 days, so missing invoices were not checked"
   }
 }
