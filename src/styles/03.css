@@ -281,3 +281,5 @@
 tr.py-void td{color:var(--ink3);text-decoration:line-through}tr.py-void td:last-child{text-decoration:none}
 small.py-cd{display:block;font-size:12px;font-weight:600;margin-top:2px}
 .py-dt td.nw{white-space:nowrap}.py-dt td:last-child{white-space:nowrap}
+.py-accs{display:flex;flex-wrap:wrap;gap:8px}.py-accs .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.py-accs .chip input{margin:0}.py-accs small{color:var(--ink3)}
+h3.py-sec{font-size:14px;margin:14px 0 6px;color:var(--navy)}
