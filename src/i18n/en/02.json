@@ -564,6 +564,28 @@
     "impDone": "Imported: {a} added, {c} updated",
     "repSub": "Daily summary of money in for Accounting",
     "noRate": "No rate yet",
-    "noRateWarn": "Some USD receipts have no rate yet, so the THB total is incomplete"
+    "noRateWarn": "Some USD receipts have no rate yet, so the THB total is incomplete",
+    "code": "Customer code {c}",
+    "d": {
+      "no": "No.",
+      "type": "Type",
+      "date": "Date",
+      "amt": "Amount",
+      "rdate": "Received"
+    },
+    "r": {
+      "cust": "Customer / remitter",
+      "cut": "Applied",
+      "agr": "Agreed rate",
+      "act": "Actual rate",
+      "thbAgr": "THB at agreed rate",
+      "thbAct": "THB actual",
+      "diff": "Difference (THB)",
+      "from": "Remitter {n}",
+      "sumAct": "Total THB actual",
+      "feeThb": "Less bank fee",
+      "net": "Net to account",
+      "note": "Agreed rate comes from the invoice file (EXCHANGE_RATE, EXCHANGE_DATE). Actual rate is the bank's rate on the day received. A negative difference means less THB than agreed."
+    }
   }
 }
