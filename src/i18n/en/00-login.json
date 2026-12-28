@@ -1,0 +1,19 @@
+{
+  "login": {
+    "title": "Global Export Control Tower",
+    "signIn": "Sign in",
+    "subtitle": "Use your company account to continue.",
+    "username": "Username",
+    "password": "Password",
+    "point1": "Bookings, containers and shipment alerts in one place",
+    "point2": "Payments matched to PI with FX tracking",
+    "point3": "Management view of export performance",
+    "demoAccounts": "Demo accounts (password: demo1234)",
+    "demoHint": "Click an account to fill in the form. Authentication is simulated.",
+    "errRequired": "Please enter username and password.",
+    "errUnknown": "Username not found.",
+    "errInactive": "This account is deactivated.",
+    "errPassword": "Incorrect password. Demo password is demo1234.",
+    "footer": "Interactive prototype for requirement review — not a production system."
+  }
+}
