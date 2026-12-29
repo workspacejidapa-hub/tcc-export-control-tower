@@ -2,7 +2,7 @@
     var pyJ = ee(ve());
     var pyX = (t, p, ...k) => (0, pyJ.jsx)(t, { ...p || {}, children: k.length <= 1 ? k[0] : k });
     var pyF = (...k) => pyX(pyJ.Fragment, null, ...k);
-    var pyBOOK = "16VcXyRFuYdJcqhsXm8aT1PZPJNjt7Jg0HRpSTYluGq0", pyURL = "https://docs.google.com/spreadsheets/d/" + pyBOOK + "/edit", pyTabInv = "Invoice", pyTabRc = "\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19", pyTabLog = "\u0E1B\u0E23\u0E30\u0E27\u0E31\u0E15\u0E34\u0E01\u0E32\u0E23\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07", pyEPS = 5e-3, pyDemoKey = "tcc-ect-pay-demo";
+    var pyBOOK = "16VcXyRFuYdJcqhsXm8aT1PZPJNjt7Jg0HRpSTYluGq0", pyURL = "https://docs.google.com/spreadsheets/d/" + pyBOOK + "/edit", pyTabInv = "Invoice", pyTabRc = "\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19", pyTabLog = "\u0E1B\u0E23\u0E30\u0E27\u0E31\u0E15\u0E34\u0E01\u0E32\u0E23\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07", pyEPS = 5e-3, pyDemoKey = "tcc-ect-pay-demo-v2";
     var pyIsDemo = () => {
       try {
         return localStorage.getItem("tcc-ect-demo-mode") === "1";
@@ -48,7 +48,21 @@
         let c = Te(data, o.customerId), amt = o.amountUSD > 0 ? o.amountUSD : 18e3 + o.pi.split("").reduce((s, ch) => s + ch.charCodeAt(0), 0) % 30 * 1e3;
         inv.push({ no: o.pi, main: o.pi, type: "Invoice", code: (c == null ? void 0 : c.id) || "C" + o.customerId, cust: (c == null ? void 0 : c.name) || "\u2014", date: b.etd, ref: o.ref || "", month: (b.etd || "").slice(5, 7), cur: "USD", amt, rate: 34.2, rateDate: b.etd, note: "", at: "" });
       }
-      return { inv, rc: (saved == null ? void 0 : saved.rc) || [] };
+      return { inv, rc: saved && Array.isArray(saved.rc) ? saved.rc : pyDemoSeed(inv) };
+    }
+    function pyDemoSeed(inv) {
+      let today = ne(), yest = $e(today, -1), by = {};
+      for (let v of inv) (by[v.code] = by[v.code] || []).push(v);
+      let multi = Object.values(by).filter((a) => a.length >= 2).sort((a, b) => b.length - a.length), one = Object.values(by).filter((a) => a.length === 1), pick = (i) => multi[i] || one[i - multi.length] || multi[0], out = [], n = { [today]: 0, [yest]: 0 };
+      let id = (d) => "RC" + d.replace(/-/g, "").slice(2) + "-" + String(++n[d]).padStart(2, "0"), mk = (d, bills, o) => ({ id: id(d), date: d, remitter: o.rem || bills[0].cust.toUpperCase().slice(0, 24), code: o.code === "" ? "" : bills[0].code, cust: o.code === "" ? "" : bills[0].cust, cur: "USD", amount: o.amount, rate: o.acc === "BA-SCB-FCD" ? null : o.rate, acc: o.acc, hint: o.hint || "", allocs: o.allocs || [], fee: o.fee || 0, by: "\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07", note: o.note || "", at: "" });
+      if (!inv.length) return [];
+      let a = pick(0), b = pick(1), c = pick(2), d = pick(3);
+      out.push(mk(yest, c, { amount: pyR2(c[0].amt + c[1].amt + 500), rate: 34.05, acc: "BA-SCB-THB", allocs: [{ pi: c[0].no, amt: c[0].amt }, { pi: c[1].no, amt: c[1].amt }], note: "\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E08\u0E48\u0E32\u0E22 2 PI \u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E17\u0E1A 500" }));
+      out.push(mk(yest, d, { amount: 3e3, rate: 34.1, acc: "BA-SCB-THB", note: "\u0E25\u0E39\u0E01\u0E04\u0E49\u0E32\u0E42\u0E2D\u0E19\u0E21\u0E32\u0E01\u0E48\u0E2D\u0E19 \u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E23\u0E30\u0E1A\u0E38\u0E1A\u0E34\u0E25" }));
+      out.push(mk(today, a, { amount: pyR2(a[0].amt - 15), rate: 33.85, acc: "BA-SCB-THB", hint: a[0].no, allocs: [{ pi: a[0].no, amt: a[0].amt }], fee: 15 }));
+      out.push(mk(today, b, { amount: pyR2(Math.round(b[0].amt * 0.3)), acc: "BA-SCB-FCD", hint: b[0].ref, allocs: [{ pi: b[0].no, amt: pyR2(Math.round(b[0].amt * 0.3)) }], note: "\u0E21\u0E31\u0E14\u0E08\u0E33 30%" }));
+      out.push(mk(today, a, { code: "", rem: "GLOBAL FOODS TRADING LTD", amount: 12500, rate: 33.9, acc: "BA-BMB-THB" }));
+      return out;
     }
     var pyDemoSave = (rc) => {
       try {
@@ -188,8 +202,19 @@
         p && setCust(p.code);
       }, [params.key, P.loading]);
       let openRc = (c) => c.code ? setCust(c.code) : setModal({ mode: "match", rc: c });
-      let body = cust ? pyX(pyCustomer, { code: cust, onBack: () => setCust(""), onModal: setModal }) : pyF(pyX(St, { title: t("nav.payment"), actions: pyF(pyX(ie, { icon: "upload", kind: "ghost", id: "pay-imp", onClick: () => setImp(true) }, t("pay.import")), pyX(ie, { kind: "primary", icon: "plus", id: "pay-new", onClick: () => setModal({ mode: "new" }) }, t("pay.record"))) }), P.demo ? null : P.err ? pyX(Nt, { kind: "err", title: t("pay.loadErr") }, P.err, " ", pyX("button", { type: "button", className: "linkbtn", onClick: P.load }, t("pay.retry"))) : null, pyX(pyDay, { onOpenRc: openRc, onModal: setModal, onReport: (d) => setRep({ date: d }) }), pyX(pySearch, { onCust: setCust, onOpenRc: openRc }));
+      let body = cust ? pyX(pyCustomer, { code: cust, onBack: () => setCust(""), onModal: setModal }) : pyF(pyX(St, { title: t("nav.payment"), actions: pyF(pyX(ie, { icon: "upload", kind: "ghost", id: "pay-imp", onClick: () => setImp(true) }, t("pay.import")), pyX(ie, { kind: "primary", icon: "plus", id: "pay-new", onClick: () => setModal({ mode: "new" }) }, t("pay.record"))) }), P.demo ? pyX(pyDemoTip, null) : P.err ? pyX(Nt, { kind: "err", title: t("pay.loadErr") }, P.err, " ", pyX("button", { type: "button", className: "linkbtn", onClick: P.load }, t("pay.retry"))) : null, pyX(pyDay, { onOpenRc: openRc, onModal: setModal, onReport: (d) => setRep({ date: d }) }), pyX(pySearch, { onCust: setCust, onOpenRc: openRc }));
       return pyX("div", { className: "page" }, body, modal && pyX(pyRecord, { ...modal, onClose: () => setModal(null) }), imp && pyX(pyImport, { onClose: () => setImp(false) }), rep && pyX(pyReport, { date0: rep.date, onClose: () => setRep(null) }));
+    }
+    function pyDemoTip() {
+      let { t } = J(), { toast } = de(), P = pyUse(), M = P.model, tries = M.open.filter((p) => p.paid <= pyEPS).slice(0, 3);
+      let reset = () => {
+        try {
+          localStorage.removeItem(pyDemoKey);
+        } catch {
+        }
+        P.load(), toast(t("pay.demoReset"));
+      };
+      return pyX(Nt, { kind: "info", title: t("pay.demoT") }, t("pay.demoTry"), " ", tries.map((p, i) => pyX("b", { key: p.pi, className: "mono" }, (i ? ", " : "") + p.pi)), " ", pyX("button", { type: "button", className: "linkbtn", id: "pay-demo-reset", onClick: reset }, t("pay.demoResetBtn")));
     }
     function pyStatus({ p }) {
       let { t } = J();
