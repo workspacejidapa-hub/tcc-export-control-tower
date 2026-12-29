@@ -688,6 +688,9 @@
     "demoT": "Sample data for testing",
     "demoTry": "There are 5 sample receipts (today and yesterday). Try Record money in with an unpaid PI such as",
     "demoResetBtn": "Reset sample data",
-    "demoReset": "Sample data reset"
+    "demoReset": "Sample data reset",
+    "splitH": "Not enough for all bills. How to split?",
+    "splitOrder": "Pay the first bill in full first",
+    "splitProp": "Split across bills (proportional)"
   }
 }
