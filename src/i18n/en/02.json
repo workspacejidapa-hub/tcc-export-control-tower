@@ -758,6 +758,15 @@
       "rowHelpDone": "Click a row to see the customer",
       "showAll": "Show all ({n})",
       "showLess": "Show first 10"
-    }
+    },
+    "waitAmt": "Awaiting amount",
+    "manualCut": "Set amounts manually",
+    "autoCut": "Let the system calculate",
+    "autoHelp": "Calculated from the transfer amount",
+    "manualHelp": "Enter each PI amount as the customer specified",
+    "payThis": "Record payment",
+    "cuRowHelp": "Click a row to see payments for that PI",
+    "receivedFrom": "Money received from this customer ({n})",
+    "viewEdit": "View / edit"
   }
 }
