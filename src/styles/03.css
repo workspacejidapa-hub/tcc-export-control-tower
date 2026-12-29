@@ -343,3 +343,7 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .py-tiles{margin-top:14px}.rd-card.bc-unpaid{--cc:#e9b949;border-top-color:#e9b949}.rd-card.bc-paid{--cc:#2f9e6a;border-top-color:#2f9e6a}.rd-card.bc-cancelled{--cc:#9aa5b4;border-top-color:#9aa5b4}
 .py-tiles .py-pi-u{font-size:14px;color:inherit;font-weight:600}.py-tiles .py-tile-a{font-size:12.5px;color:var(--ink3)}.py-tiles .py-tile-a b{font-size:12.5px;font-variant-numeric:tabular-nums}
 .py-manual{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.py-cu-cr{margin-top:10px}
+.py-rateline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px}.py-rateline label{margin:0;font-weight:500;color:var(--ink2)}
+.py-rateline input#pf-rate{width:110px!important;height:32px;text-align:right;font-size:14px;font-weight:400}.py-rateline input#pf-rate.bad{border-color:#d9534f}
+.py-rateline input[type=date],.py-rateline .date-in{height:32px}
+.py-rl-d{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}.py-amtbox input#pf-amt{font-size:24px!important;font-weight:700!important;height:48px!important}
