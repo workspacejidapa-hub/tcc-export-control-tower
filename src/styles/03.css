@@ -399,3 +399,6 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .pn-left .py-lb{margin:0 0 2px;font-size:12.5px}.pn-left input,.pn-left select{height:36px!important}.pn-left small.err:empty{display:none}
 .pn-right .pn-box{padding:10px 12px}.pn-right .pn-tbl-wrap{max-height:calc(97vh - 430px);min-height:180px}
 .modal:has(.pn-cols) .py-rrow{padding:1px 0;font-size:12.5px}.modal:has(.pn-cols) .py-rec-h{margin-bottom:2px}.modal:has(.pn-cols) .py-fee{height:26px!important}.modal:has(.pn-cols) .py-foot{gap:18px}
+.pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-bottom:14px}.pv-f{display:flex;flex-direction:column;gap:2px}.pv-f b{font-weight:600}
+.pv-tbl{width:100%}.pv-tbl th.r,.pv-tbl td.r{text-align:right}.pv-wait{color:#8a5a00;font-weight:600;display:flex;align-items:center;gap:4px}
+.pv-hist{margin-top:14px;display:flex;flex-direction:column;gap:3px}
