@@ -28,12 +28,12 @@
       }).filter((a) => a.pi && a.amt > 0);
     }
     function pyRowToRc(r, i) {
-      return { row: i + 2, id: r[0], date: r[1], remitter: r[2], code: r[3], cur: r[4] || "USD", amount: pyNum(r[5]), rate: r[6] ? pyNum(r[6]) : null, hint: r[7], allocs: pyParseAllocs(r[8]), fee: pyNum(r[10]), by: r[12], note: r[13], at: r[14], cust: r[15], void: r[16] === "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01", voidReason: r[17] || "", acc: r[18] || "" };
+      return { row: i + 2, id: r[0], date: r[1], remitter: r[2], code: r[3], cur: r[4] || "USD", amount: pyNum(r[5]), rate: r[6] ? pyNum(r[6]) : null, hint: r[7], allocs: pyParseAllocs(r[8]), fee: pyNum(r[10]), by: r[12], note: r[13], at: r[14], cust: r[15], void: r[16] === "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01", voidReason: r[17] || "", acc: r[18] || "", bankRef: r[19] || "" };
     }
-    var pyRcToRow = (c, credit) => [c.id, c.date, c.remitter, c.code || "", c.cur, c.amount, c.rate == null ? "" : c.rate, c.hint || "", c.allocs.map((a) => a.pi + "=" + pyR2(a.amt)).join("; "), pyR2(c.allocs.reduce((s, a) => s + a.amt, 0)), c.fee || 0, pyR2(credit), c.by || "", c.note || "", c.at || "", c.cust || "", c.void ? "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01" : "", c.voidReason || "", c.acc || ""];
+    var pyRcToRow = (c, credit) => [c.id, c.date, c.remitter, c.code || "", c.cur, c.amount, c.rate == null ? "" : c.rate, c.hint || "", c.allocs.map((a) => a.pi + "=" + pyR2(a.amt)).join("; "), pyR2(c.allocs.reduce((s, a) => s + a.amt, 0)), c.fee || 0, pyR2(credit), c.by || "", c.note || "", c.at || "", c.cust || "", c.void ? "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01" : "", c.voidReason || "", c.acc || "", c.bankRef || ""];
     async function pyLoadSheets() {
-      let [a, b] = await Promise.all([zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabInv}'!A2:N12000` }), zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A2:S5000` })]);
-      return { inv: pyVals(a).filter((r) => r[0]).map(pyRowToInv), rc: pyVals(b).map(pyRowToRc).filter((c) => c.id) };
+      let [a, b, c] = await Promise.all([zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabInv}'!A2:N12000` }), zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A2:T5000` }), zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabLog}'!A2:H8000` })]);
+      return { inv: pyVals(a).filter((r) => r[0]).map(pyRowToInv), rc: pyVals(b).map(pyRowToRc).filter((x) => x.id), sent: pySentFromLog(pyVals(c)) };
     }
     function pyDemoBuild(data) {
       let saved = null;
@@ -70,6 +70,22 @@
       } catch {
       }
     };
+    var pyRepKey = (d) => "\u0E23\u0E32\u0E22\u0E07\u0E32\u0E19\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19 " + d, pySentWord = "\u0E2A\u0E48\u0E07\u0E1D\u0E48\u0E32\u0E22\u0E1A\u0E31\u0E0D\u0E0A\u0E35\u0E41\u0E25\u0E49\u0E27";
+    function pySentFromLog(rows) {
+      let m = {};
+      for (let r of rows) {
+        let k = String(r[1] || "");
+        if (r[2] !== pySentWord || !k.startsWith(pyRepKey(""))) continue;
+        m[k.slice(pyRepKey("").length)] = { at: r[0], by: r[6], sig: r[7] || "" };
+      }
+      return m;
+    }
+    var pyHash = (s) => {
+      let h = 5381;
+      for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
+      return "s" + h.toString(36);
+    };
+    var pyNorm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     function pyModel(data, inv, rc, today) {
       let pis = new Map();
       for (let v of inv) {
@@ -81,13 +97,27 @@
         let order = data.orders.find((o) => o.pi === p.pi), bk = on(data, p.pi)[0];
         p.booking = bk, p.order = order, p.due = order && bk ? WN(data, order) : null, p.dueEst = !!(order && bk && Fc(data, order)), !p.ref && order && (p.ref = order.ref || "");
       }
+      let byName = new Map();
+      for (let p of pis.values()) p.code && byName.set(pyNorm(p.cust), p.code);
+      let master = (data.master.customer || []).filter((m) => m.active !== false), alias = {};
+      for (let m of master) {
+        let k = byName.get(pyNorm(m.name));
+        k && (alias[m.id] = k);
+      }
       let credit = new Map(), pending = [];
-      for (let c of rc) {
+      for (let c of [...rc].sort((x, y) => (x.date || "").localeCompare(y.date || "") || x.id.localeCompare(y.id))) {
         if (c.void) continue;
+        c.code && alias[c.code] && (c.code = alias[c.code]);
         let used = 0;
         for (let a of c.allocs) {
           let p = pis.get(a.pi);
-          p && !p.cancelled ? (p.paid += a.amt, used += a.amt, p.lines.push({ rc: c, amt: a.amt })) : p && p.lines.push({ rc: c, amt: a.amt, back: true });
+          if (!p) continue;
+          if (p.cancelled) {
+            p.lines.push({ rc: c, amt: a.amt, back: true });
+            continue;
+          }
+          let cap = Math.max(0, pyR2(p.net - p.paid)), use = Math.min(a.amt, cap);
+          use > pyEPS && (p.paid = pyR2(p.paid + use), used += use), p.lines.push({ rc: c, amt: use, over: a.amt - use > pyEPS ? pyR2(a.amt - use) : 0 });
         }
         c.left = pyR2(c.amount + (c.fee || 0) - used), c.left < pyEPS && (c.left = 0), c.code ? c.left > pyEPS && credit.set(c.code, [...credit.get(c.code) || [], c]) : pending.push(c);
       }
@@ -99,20 +129,21 @@
       }
       let custs = new Map();
       for (let p of list) custs.has(p.code) || custs.set(p.code, { code: p.code, name: p.cust });
+      for (let m of master) alias[m.id] ? custs.has(alias[m.id]) && (custs.get(alias[m.id]).aliases = m.remitterAliases || []) : custs.has(m.id) || custs.set(m.id, { code: m.id, name: m.name, aliases: m.remitterAliases || [], masterOnly: true });
       for (let c of rc) !c.void && c.code && !custs.has(c.code) && custs.set(c.code, { code: c.code, name: c.cust || c.code });
       let open = list.filter((p) => p.out > pyEPS && p.booking), creditList = [...credit.entries()].map(([code, rcs]) => {
         var _a;
         return { code, name: ((_a = custs.get(code)) == null ? void 0 : _a.name) || code, cur: rcs[0].cur, amt: pyR2(rcs.reduce((s, c) => s + c.left, 0)), rcs };
       });
-      return { pis, list, custs, open, overdue: open.filter((p) => p.status === "overdue"), due7: open.filter((p) => p.status !== "overdue" && p.days != null && p.days <= 7), later: open.filter((p) => p.status !== "overdue" && !(p.days != null && p.days <= 7)), noBooking: list.filter((p) => !p.booking && !p.cancelled && p.out > pyEPS), pending, credit: creditList };
+      return { pis, list, custs, open, overdue: open.filter((p) => p.status === "overdue"), due7: open.filter((p) => p.status !== "overdue" && p.days != null && p.days <= 7), later: open.filter((p) => p.status !== "overdue" && !(p.days != null && p.days <= 7)), noBooking: list.filter((p) => !p.booking && !p.cancelled && p.out > pyEPS), pending, credit: creditList, alias };
     }
     var pyCtx = (0, pyR.createContext)(null), pyUse = () => (0, pyR.useContext)(pyCtx);
     function pyProvider({ children: kids }) {
-      let { data, user, toast } = de(), { t } = J(), demo = pyIsDemo(), [st, setSt] = (0, pyR.useState)({ loading: true, inv: [], rc: [], err: null }), today = ne();
+      let { data, user, toast } = de(), { t } = J(), demo = pyIsDemo(), [st, setSt] = (0, pyR.useState)({ loading: true, inv: [], rc: [], sent: {}, err: null }), today = ne(), ini = String((user == null ? void 0 : user.name) || "XX").split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase() || "XX";
       let load = (0, pyR.useCallback)(async () => {
         if (pyIsDemo()) {
           let d = pyDemoBuild(data);
-          setSt({ loading: false, err: null, ...d });
+          setSt((s) => ({ loading: false, err: null, sent: s.sent || {}, ...d }));
           return;
         }
         setSt((s) => ({ ...s, loading: true, err: null }));
@@ -140,22 +171,27 @@
           let i = all.findIndex((x) => x.id === c.id);
           i >= 0 ? all[i] = { ...all[i], ...c } : all.push(c);
         }
-        let m = pyModel(data, st.inv, all, today), leftOf = (c) => {
-          let u = 0;
-          for (let a of c.allocs) {
-            let p = m.pis.get(a.pi);
-            p && !p.cancelled && (u += a.amt);
-          }
-          return c.void ? 0 : Math.max(0, pyR2(c.amount + (c.fee || 0) - u));
+        pyModel(data, st.inv, all, today);
+        let leftOf = (c) => {
+          let x = all.find((y) => y.id === c.id);
+          return c.void || !x ? 0 : x.left || 0;
         };
         if (pyIsDemo()) {
           setSt((s) => ({ ...s, rc: all })), pyDemoSave(all);
           return true;
         }
         try {
+          let fresh = null;
           for (let c of changed) {
-            let old = st.rc.find((x) => x.id === c.id), row = pyRcToRow({ ...c, at: Pe() }, leftOf(c));
-            old && old.row ? await zo("update_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A${old.row}:S${old.row}`, values: [row] }) : await zo("append_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A1`, values: [row] });
+            let old = st.rc.find((x) => x.id === c.id);
+            if (!(old && old.row)) {
+              fresh || (fresh = new Set(pyVals(await zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A2:A5000` })).map((r) => r[0])));
+              let oldId = c.id, m2 = c.id.match(/^(.*-)(\d+)$/), n2 = m2 ? Number(m2[2]) : 1;
+              for (; fresh.has(c.id); ) n2++, c.id = (m2 ? m2[1] : c.id + "-") + String(n2).padStart(2, "0");
+              fresh.add(c.id), oldId !== c.id && logRows.forEach((r) => r[1] === oldId && (r[1] = c.id));
+            }
+            let row = pyRcToRow({ ...c, at: Pe() }, leftOf(old ? c : { ...c, id: c.id }));
+            old && old.row ? await zo("update_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A${old.row}:T${old.row}`, values: [row] }) : await zo("append_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A1`, values: [row] });
           }
           await log(logRows), await load();
           return true;
@@ -183,10 +219,16 @@
         }
       };
       let newId = (date, extra = []) => {
-        let base = "RC" + date.replace(/-/g, "").slice(2), n = [...st.rc, ...extra].filter((c) => c.id.startsWith(base)).length + 1;
-        return base + "-" + String(n).padStart(2, "0");
+        let base = "RC" + date.replace(/-/g, "").slice(2) + "-" + ini + "-", used = new Set([...st.rc, ...extra].map((c) => c.id)), n = 1;
+        for (; used.has(base + String(n).padStart(2, "0")); ) n++;
+        return base + String(n).padStart(2, "0");
       };
-      return pyX(pyCtx.Provider, { value: { ...st, model, load, saveRcs, saveInvoices, newId, demo, user, today, log, dataRef: data } }, kids);
+      let markSent = async (d, sig, count) => {
+        let v = { at: Pe(), by: user.name, sig };
+        setSt((s) => ({ ...s, sent: { ...s.sent, [d]: v } }));
+        await log([[v.at, pyRepKey(d), pySentWord, "", count + " \u0E23\u0E32\u0E22\u0E01\u0E32\u0E23", "", user.name, sig]]);
+      };
+      return pyX(pyCtx.Provider, { value: { ...st, model, load, saveRcs, saveInvoices, newId, markSent, demo, user, today, log, dataRef: data } }, kids);
     }
     function Yf() {
       return pyX(pyProvider, null, pyX(pyPage, null));
@@ -202,7 +244,7 @@
         p && setCust(p.code);
       }, [params.key, P.loading]);
       let openRc = (c) => c.code ? setCust(c.code) : setModal({ mode: "match", rc: c });
-      let body = cust ? pyX(pyCustomer, { code: cust, onBack: () => setCust(""), onModal: setModal }) : pyF(pyX(St, { title: t("nav.payment"), actions: pyF(pyX(ie, { icon: "upload", kind: "ghost", id: "pay-imp", onClick: () => setImp(true) }, t("pay.import")), pyX(ie, { kind: "primary", icon: "plus", id: "pay-new", onClick: () => setModal({ mode: "new" }) }, t("pay.record"))) }), P.demo ? pyX(pyDemoTip, null) : P.err ? pyX(Nt, { kind: "err", title: t("pay.loadErr") }, P.err, " ", pyX("button", { type: "button", className: "linkbtn", onClick: P.load }, t("pay.retry"))) : null, pyX(pyDay, { onOpenRc: openRc, onModal: setModal, onReport: (d) => setRep({ date: d }) }), pyX(pySearch, { onCust: setCust, onOpenRc: openRc }));
+      let body = cust ? pyX(pyCustomer, { code: cust, onBack: () => setCust(""), onModal: setModal }) : pyF(pyX(St, { title: t("nav.payment"), actions: pyF(pyX(ie, { icon: "upload", kind: "ghost", id: "pay-imp", onClick: () => setImp(true) }, t("pay.import")), pyX(ie, { kind: "primary", icon: "plus", id: "pay-new", onClick: () => setModal({ mode: "new" }) }, t("pay.record"))) }), P.demo ? pyX(pyDemoTip, null) : P.err ? pyX(Nt, { kind: "err", title: t("pay.loadErr") }, P.err, " ", pyX("button", { type: "button", className: "linkbtn", onClick: P.load }, t("pay.retry"))) : null, pyX(pyDay, { onOpenRc: openRc, onModal: setModal, onReport: (d) => setRep({ date: d }), onCust: setCust }), pyX(pySearch, { onCust: setCust, onOpenRc: openRc }));
       return pyX("div", { className: "page" }, body, modal && pyX(pyRecord, { ...modal, onClose: () => setModal(null) }), imp && pyX(pyImport, { onClose: () => setImp(false) }), rep && pyX(pyReport, { date0: rep.date, onClose: () => setRep(null) }));
     }
     function pyDemoTip() {
@@ -224,17 +266,20 @@
       let pct = p.net > pyEPS ? Math.max(0, Math.min(100, Math.round(p.paid / p.net * 100))) : 0;
       return pyX("div", { className: "py-bar", title: pct + "%" }, pyX("div", { className: "py-bar-t" }, pyX("i", { style: { width: pct + "%" }, className: pct >= 100 ? "full" : "" })), pyX("small", null, pct + "%"));
     }
-    function pyDay({ onOpenRc, onModal, onReport }) {
-      let { t, fmtDate } = J(), { data } = de(), P = pyUse(), M = P.model, [d, setD] = (0, pyR.useState)(P.today), [showPend, setShowPend] = (0, pyR.useState)(false), yest = $e(P.today, -1);
+    function pyDay({ onOpenRc, onModal, onReport, onCust }) {
+      let { t, fmtDate } = J(), { data } = de(), P = pyUse(), M = P.model, [d, setD] = (0, pyR.useState)(P.today), [showPend, setShowPend] = (0, pyR.useState)(false), [showCr, setShowCr] = (0, pyR.useState)(false), yest = $e(P.today, -1);
+      let crTot = {};
+      for (let c of M.credit) crTot[c.cur] = (crTot[c.cur] || 0) + c.amt;
       let dayRows = P.rc.filter((c) => !c.void && c.date === d).sort((a, b) => b.id.localeCompare(a.id)), oldPend = M.pending.filter((c) => c.date !== d), rows = showPend ? M.pending : dayRows;
       let thbNet = pyR2(dayRows.filter((c) => !pyIsFcd(data, c)).reduce((s, c) => s + c.amount * (c.cur === "USD" ? c.rate || 0 : 1), 0)), fcdUsd = pyR2(dayRows.filter((c) => pyIsFcd(data, c)).reduce((s, c) => s + c.amount, 0));
-      let matched = (c) => c.allocs.length ? pyX("span", { className: "mono small" }, c.allocs.map((a) => a.pi).join(", "), c.left > pyEPS && pyX("small", { className: "pos" }, " ", t("pay.carryN", { n: Se(c.left, 2) }))) : pyX("span", { className: "amber small" }, c.code ? t("pay.carryN", { n: Se(c.left || c.amount, 2) }) : t("pay.unknownWhose"));
+      let found = (c) => !c.code && c.hint && (M.pis.get(c.hint) || M.list.find((x) => x.ref && x.ref === c.hint));
+      let matched = (c) => found(c) ? pyX("span", { className: "pos small" }, t("pay.piFound", { pi: found(c).pi })) : c.allocs.length ? pyX("span", { className: "mono small" }, c.allocs.map((a) => a.pi).join(", "), c.left > pyEPS && pyX("small", { className: "pos" }, " ", t("pay.carryN", { n: Se(c.left, 2) }))) : pyX("span", { className: "amber small" }, c.code ? t("pay.carryN", { n: Se(c.left || c.amount, 2) }) : t("pay.unknownWhose") + (c.hint ? " (" + c.hint + ")" : ""));
       let chip = (x, lbl) => pyX("button", { key: x, type: "button", className: Z("dchip", !showPend && d === x && "on"), onClick: () => {
         setShowPend(false), setD(x);
       } }, lbl);
       return pyX("section", { className: "py-sec-box" }, pyX("div", { className: "py-sec-h" }, pyX("h3", null, showPend ? t("pay.pendAll") : t("pay.moneyIn")), pyX("div", { className: "date-chips" }, chip(P.today, t("pay.today")), chip(yest, t("pay.yesterday")), pyX(ht, { id: "day-date", value: d, onChange: (e) => {
         setShowPend(false), setD(e.target.value);
-      } }))), !showPend && oldPend.length > 0 && pyX("button", { type: "button", className: "notice py-pend-note", id: "day-pend", onClick: () => setShowPend(true) }, pyX(V, { name: "info", size: 16 }), pyX("span", null, t("pay.pendOld", { n: oldPend.length })), pyX(V, { name: "arrowRight", size: 15 })), pyX(Je, { rowKey: (c) => c.id, rows, onRow: onOpenRc, empty: P.loading ? t("pay.loading") : showPend ? t("pay.pendingEmpty") : t("pay.noMoneyDay"), cols: [...showPend ? [{ key: "d", label: t("payment.receivedDate"), render: (c) => fmtDate(c.date) }] : [], { key: "c", label: t("pay.r.cust"), className: "wrap", render: (c) => pyF(pyX("b", null, c.cust || c.remitter), c.cust && pyX("small", { className: "d muted" }, c.remitter)) }, { key: "a", label: t("pay.col.amount"), align: "right", render: (c) => pyX("b", null, pyMoney(c.cur, c.amount)) }, { key: "acc", label: t("pay.f.acc"), render: (c) => pyF(pyAccLbl(pyAcc(data, c.acc)), c.rate && !pyIsFcd(data, c) ? pyX("small", { className: "d muted" }, t("pay.f.rate") + " " + c.rate.toFixed(4)) : null) }, { key: "m", label: t("pay.cutBills"), className: "wrap", render: matched }, { key: "x", label: "", align: "right", render: (c) => pyX("button", { type: "button", className: "linkbtn", id: "day-act-" + c.id, onClick: (e) => {
+      } }))), !showPend && oldPend.length > 0 && pyX("button", { type: "button", className: "notice py-pend-note", id: "day-pend", onClick: () => setShowPend(true) }, pyX(V, { name: "info", size: 16 }), pyX("span", null, t("pay.pendOld", { n: oldPend.length })), pyX(V, { name: "arrowRight", size: 15 })), !showPend && M.credit.length > 0 && pyX("button", { type: "button", className: "notice py-pend-note py-cr-note", id: "day-cr", "aria-expanded": showCr, onClick: () => setShowCr(!showCr) }, pyX(V, { name: "wallet", size: 16 }), pyX("span", null, t("pay.creditBar", { n: M.credit.length, a: Object.entries(crTot).map(([k, v]) => Se(v, 2) + " " + k).join(" + ") })), pyX(V, { name: showCr ? "chevronDown" : "chevronRight", size: 15 })), !showPend && showCr && pyX(Je, { rowKey: (c) => c.code, rows: M.credit, onRow: (c) => onCust(c.code), cols: [{ key: "n", label: t("fields.customer"), className: "wrap", render: (c) => pyX("b", null, c.name) }, { key: "a", label: t("pay.col.credit"), align: "right", render: (c) => pyX("b", { className: "pos" }, Se(c.amt, 2) + " " + c.cur) }, { key: "f", label: t("pay.crFrom"), render: (c) => c.rcs.map((r) => fmtDate(r.date)).join(", ") }] }), pyX(Je, { rowKey: (c) => c.id, rows, onRow: onOpenRc, empty: P.loading ? t("pay.loading") : showPend ? t("pay.pendingEmpty") : t("pay.noMoneyDay"), cols: [...showPend ? [{ key: "d", label: t("payment.receivedDate"), render: (c) => fmtDate(c.date) }] : [], { key: "c", label: t("pay.r.cust"), className: "wrap", render: (c) => pyF(pyX("b", null, c.cust || c.remitter), c.cust && pyX("small", { className: "d muted" }, c.remitter)) }, { key: "a", label: t("pay.col.amount"), align: "right", render: (c) => pyX("b", null, pyMoney(c.cur, c.amount)) }, { key: "acc", label: t("pay.f.acc"), render: (c) => pyF(pyAccLbl(pyAcc(data, c.acc)), c.rate && !pyIsFcd(data, c) ? pyX("small", { className: "d muted" }, t("pay.f.rate") + " " + c.rate.toFixed(4)) : null) }, { key: "m", label: t("pay.cutBills"), className: "wrap", render: matched }, { key: "x", label: "", align: "right", render: (c) => pyX("button", { type: "button", className: "linkbtn", id: "day-act-" + c.id, onClick: (e) => {
         e.stopPropagation(), onModal(c.code ? { mode: "edit", rc: c } : { mode: "match", rc: c });
       } }, c.code ? t("common.edit") : t("pay.matchBtn")) }] }), !showPend && pyX("div", { className: "py-day-foot" }, pyX("span", null, t("pay.dayTotal"), ": ", pyX("b", null, "THB " + Se(thbNet, 2)), fcdUsd ? pyF(" \u00A0 ", t("pay.fcdIn"), " ", pyX("b", null, "USD " + Se(fcdUsd, 2))) : null), pyX("span", { className: "sp" }), pyX(ie, { icon: "printer", id: "day-rep", disabled: !dayRows.length, onClick: () => onReport(d) }, t("pay.printForAcc"))), showPend && pyX("button", { type: "button", className: "linkbtn", onClick: () => setShowPend(false) }, t("pay.backToDay")));
     }
@@ -261,7 +306,7 @@
         let ag = pyAgr(p);
         return pyX("div", { className: "py-expand" }, p.rows.length > 1 && pyX("div", { className: "py-mini" }, p.rows.map((v) => pyX("div", { key: v.no }, pyX("span", { className: "mono" }, v.no), " ", pyX("span", { className: "muted" }, v.type), pyX("span", { className: "sp" }), pyMoney(v.cur, v.amt)))), ag && pyX("div", { className: "muted small" }, t("pay.r.agr"), " ", ag.toFixed(4)), p.lines.length === 0 ? pyX("div", { className: "muted small" }, t("tracking.noPayYet")) : p.lines.map((l) => {
           let dv = ag && l.rc.cur === "USD" && l.rc.rate && !pyIsFcd(data, l.rc) ? pyR2(l.amt * (l.rc.rate - ag)) : null;
-          return pyX("div", { key: l.rc.id, className: "py-mini-row" }, pyX("span", null, fmtDate(l.rc.date)), pyX("span", { className: "muted" }, l.rc.remitter), pyX("span", { className: "sp" }), pyX("b", null, pyMoney(l.rc.cur, l.amt)), dv != null && pyX("small", { className: dv < 0 ? "neg" : "pos" }, " ", t("pay.diffBaht", { n: xl(dv, 2) })), l.back && pyX("small", { className: "amber" }, " ", t("pay.toCredit")));
+          return pyX("div", { key: l.rc.id, className: "py-mini-row" }, pyX("span", null, fmtDate(l.rc.date)), pyX("span", { className: "muted" }, l.rc.remitter), pyX("span", { className: "sp" }), pyX("b", null, pyMoney(l.rc.cur, l.amt)), dv != null && pyX("small", { className: dv < 0 ? "neg" : "pos" }, " ", t("pay.diffBaht", { n: xl(dv, 2) })), l.back && pyX("small", { className: "amber" }, " ", t("pay.toCredit")), l.over > 0 && pyX("small", { className: "pos" }, " ", t("pay.overToCredit", { n: Se(l.over, 2) })));
         }), p.booking && pyX("button", { type: "button", className: "linkbtn small", onClick: () => go("tracking", { booking: p.booking.bookingNo }) }, t("shipment.viewTracking")));
       };
       let billTable = (rows, id) => pyX("table", { className: "tbl py-ct", id }, pyX("thead", null, pyX("tr", null, pyX("th", null, "PI / REF"), pyX("th", null, t("pay.d.date")), pyX("th", { className: "r" }, t("pay.col.amt")), pyX("th", null, t("pay.paidPct")), pyX("th", { className: "r" }, t("pay.col.out")), pyX("th", null, t("pay.col.due")))), pyX("tbody", null, rows.map((p) => pyX(pyJ.Fragment, { key: p.pi }, pyX("tr", { className: "clickable", onClick: () => setOpenPI(openPI === p.pi ? "" : p.pi) }, pyX("td", null, pyX(V, { name: openPI === p.pi ? "chevronDown" : "chevronRight", size: 14 }), " ", pyX("b", { className: "mono" }, p.pi), p.ref && pyX("small", { className: "muted mono" }, " / " + p.ref)), pyX("td", null, fmtDate(p.date)), pyX("td", { className: "r" }, pyMoney(p.cur, p.net)), pyX("td", null, p.cancelled ? pyX("span", { className: "muted" }, t("pay.st.cancelled")) : pyX(pyBar, { p })), pyX("td", { className: "r" }, p.out > pyEPS ? pyX("b", null, pyMoney(p.cur, p.out)) : pyX("span", { className: "muted" }, "0")), pyX("td", null, p.due && p.out > pyEPS ? pyF(fmtDate(p.due), pyX("small", { className: Z("d", p.days < 0 ? "neg" : p.days <= 7 ? "amber" : "muted") }, p.days < 0 ? t("pay.lateN", { n: -p.days }) : p.days === 0 ? t("pay.dueToday") : t("pay.inN", { n: p.days }))) : pyX("span", { className: "muted" }, "\u2014"))), openPI === p.pi && pyX("tr", { className: "py-xrow" }, pyX("td", { colSpan: 6 }, lineRow(p)))))));
@@ -277,6 +322,8 @@
         let w = n.split(/\s+/).filter((x) => x.length > 2), hit = words.filter((x) => w.includes(x)).length, sc = n.includes(s) || s.includes(n.trim()) ? 1 : w.length ? hit / Math.max(2, Math.min(w.length, words.length || 1)) : 0;
         sc >= 0.5 && score.set(c.code, Math.max(score.get(c.code) || 0, sc));
       }
+      let ns = pyNorm(s);
+      for (let c of M.custs.values()) (c.aliases || []).some((a) => pyNorm(a) && (ns.includes(pyNorm(a)) || pyNorm(a).includes(ns))) && score.set(c.code, 1.2);
       for (let c of rc) !c.void && c.code && c.remitter && c.remitter.toUpperCase() === s && score.set(c.code, 1.1);
       return [...score.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([code]) => M.custs.get(code)).filter(Boolean);
     }
