@@ -313,3 +313,4 @@ h3.py-sec{font-size:14px;margin:14px 0 6px;color:var(--navy)}
 .py-rep-tb{gap:10px;align-items:center}
 @media (max-width:900px){.py-split{grid-template-columns:1fr}.py-l{border-right:none;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}.py-r{padding-left:0;padding-top:14px}}
 .alloc-tbl td.nw,.py-ct td.nw{white-space:nowrap}.py-bills .alloc-tbl td{vertical-align:middle}
+.py-split-opt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.py-cutcell{display:flex;align-items:center;gap:8px;justify-content:flex-end}.py-cutcell small{min-width:38px;text-align:right;font-weight:600}
