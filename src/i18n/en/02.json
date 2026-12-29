@@ -829,7 +829,11 @@
         "7": "Bank ref"
       },
       "viewTitle": "Receipt {id}",
-      "history": "Edit history"
+      "history": "Edit history",
+      "sumThb": "THB credited",
+      "sumFcd": "Kept in FCD",
+      "sumN": "Receipts",
+      "items": "items"
     }
   }
 }
