@@ -760,7 +760,13 @@
       "rowHelp": "Click a row to record payment for that PI",
       "rowHelpDone": "Click a row to see the customer",
       "showAll": "Show all ({n})",
-      "showLess": "Show first 10"
+      "showLess": "Show first 10",
+      "adv": "Customer advances",
+      "advU": "customers",
+      "amtAdv": "Amount",
+      "advFrom": "From receipts",
+      "advHelp": "Click a customer to apply the advance to a PI",
+      "advShort": "Advances"
     },
     "waitAmt": "Awaiting amount",
     "manualCut": "Set amounts manually",
