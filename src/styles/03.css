@@ -348,3 +348,7 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .py-rateline input[type=date],.py-rateline .date-in{height:32px}
 .py-rl-d{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}.py-amtbox input#pf-amt{font-size:24px!important;font-weight:700!important;height:48px!important}
 .py-amtbox{padding:0 6px 0 14px;border-radius:999px;min-height:40px}.py-amtbox input#pf-amt{font-size:16px!important;font-weight:700!important;height:38px!important}
+.py-amtbox{height:38px;min-height:0;box-sizing:border-box;padding:0 4px 0 14px;border-radius:999px;gap:6px}
+.py-amtbox input#pf-amt{height:36px!important;padding:0!important;font-size:14px!important;font-weight:600!important;border-radius:0}
+.py-amtbox input#pf-amt::placeholder{font-weight:400;color:#9aa3af}
+.py-amtbox .py-cur{height:28px;padding:0 6px;border-radius:999px;font-size:12px}
