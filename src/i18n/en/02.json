@@ -646,7 +646,7 @@
     "rateWarnShort": "Rate differs from the bill rate ({a}) by {n}%. Please check.",
     "change": "Change",
     "voidThis": "Cancel this receipt",
-    "changeCust": "Change customer",
+    "changeCust": "Choose another customer",
     "whose": "Whose money is this?",
     "noCustHelp": "If unknown, just save; it waits to be matched",
     "billsTick": "Open bills; tick what the customer said",
@@ -770,6 +770,7 @@
     "viewEdit": "View / edit",
     "rateAt": "as at receipt date",
     "rateTxt": "1 USD = {r} THB",
-    "rateDateTxt": "as at {d}"
+    "rateDateTxt": "as at {d}",
+    "reqNote": "* required"
   }
 }
