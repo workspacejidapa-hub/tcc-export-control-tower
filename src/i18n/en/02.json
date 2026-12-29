@@ -766,7 +766,13 @@
       "amtAdv": "Amount",
       "advFrom": "From receipts",
       "advHelp": "Click a customer to apply the advance to a PI",
-      "advShort": "Advances"
+      "advShort": "Advances",
+      "fxSub": "From {n} applied payments, invoice rate vs receipt rate",
+      "month": "Month",
+      "allMonths": "All months",
+      "fxEmpty": "No items yet",
+      "fxColRc": "Receipt date / No.",
+      "fxColCust": "Customer / PI"
     },
     "waitAmt": "Awaiting amount",
     "manualCut": "Set amounts manually",
