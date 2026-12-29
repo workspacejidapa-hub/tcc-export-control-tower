@@ -391,3 +391,11 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .py-rep td.num small.d{display:block;font-size:10.5px;color:#9aa3af;font-weight:400;margin-top:2px;white-space:nowrap}
 .py-rep th.py-grp,.py-rep td.py-grp{background:#f7f9fc}.py-rep td.py-grp b{font-weight:600}
 .py-rep td small.d{color:#8a94a3}
+.modal:has(.pn-cols){max-height:97vh;max-width:1340px}.modal:has(.pn-cols) .m-body{padding:10px 16px}.modal:has(.pn-cols) .m-foot{padding:8px 16px}
+.pn-left .pn-box{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 10px;grid-template-areas:"h h" "amt amt" "rate rate" "line line" "rem hint" "g2 g2" "warn warn";padding:10px 12px}
+.pn-left .pn-h{grid-area:h}.pn-left .pn-g4>div:nth-child(1){grid-area:amt}.pn-left .pn-g4>div:nth-child(2){grid-area:rate}.pn-left .pn-g4>div:nth-child(3){grid-area:rem}.pn-left .pn-g4>div:nth-child(4){grid-area:hint}
+.pn-left .pn-line{grid-area:line}.pn-left .pn-g2{grid-area:g2;grid-template-columns:1fr 1fr!important;gap:10px}.pn-left .py-warn{grid-area:warn}
+.pn-left .pn-line .pn-accsel{width:auto!important;flex:1;min-width:180px}
+.pn-left .py-lb{margin:0 0 2px;font-size:12.5px}.pn-left input,.pn-left select{height:36px!important}.pn-left small.err:empty{display:none}
+.pn-right .pn-box{padding:10px 12px}.pn-right .pn-tbl-wrap{max-height:calc(97vh - 430px);min-height:180px}
+.modal:has(.pn-cols) .py-rrow{padding:1px 0;font-size:12.5px}.modal:has(.pn-cols) .py-rec-h{margin-bottom:2px}.modal:has(.pn-cols) .py-fee{height:26px!important}.modal:has(.pn-cols) .py-foot{gap:18px}
