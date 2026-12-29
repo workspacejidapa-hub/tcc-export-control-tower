@@ -684,6 +684,10 @@
     "openBillsH": "Open bills ({n})",
     "noOpen2": "No open bills",
     "receivedH": "Money received ({n})",
-    "doneBillsH": "Paid or cancelled bills ({n})"
+    "doneBillsH": "Paid or cancelled bills ({n})",
+    "demoT": "Sample data for testing",
+    "demoTry": "There are 5 sample receipts (today and yesterday). Try Record money in with an unpaid PI such as",
+    "demoResetBtn": "Reset sample data",
+    "demoReset": "Sample data reset"
   }
 }
