@@ -601,7 +601,10 @@
       "cutUsd": "Applied (USD)",
       "fcdNet": "Net USD into FCD",
       "secThb": "Converted to THB",
-      "secFcd": "Kept in FCD (USD)"
+      "secFcd": "Kept in FCD (USD)",
+      "gAgr": "Value at invoice rate (THB)",
+      "gAct": "Value at receipt rate (THB)",
+      "at": "on"
     },
     "errFuture": "Received date cannot be after today",
     "errRate": "USD money needs the bank's rate",
