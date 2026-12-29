@@ -812,7 +812,19 @@
       "pendH": "Receipts waiting for sales",
       "advH": "Customer advances",
       "demo": "Sample data for testing; not saved to Google Sheet",
-      "whyLess": "Diff {d}"
+      "whyLess": "Diff {d}",
+      "edited": "Edited {at} by {by}:",
+      "editedN": "edited {n} times",
+      "ef": {
+        "0": "Date",
+        "1": "Remitter",
+        "2": "Amount",
+        "3": "Rate",
+        "4": "Fee",
+        "5": "Applied PI",
+        "6": "Account",
+        "7": "Bank ref"
+      }
     }
   }
 }
