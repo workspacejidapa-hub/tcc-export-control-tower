@@ -283,3 +283,33 @@ small.py-cd{display:block;font-size:12px;font-weight:600;margin-top:2px}
 .py-dt td.nw{white-space:nowrap}.py-dt td:last-child{white-space:nowrap}
 .py-accs{display:flex;flex-wrap:wrap;gap:8px}.py-accs .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.py-accs .chip input{margin:0}.py-accs small{color:var(--ink3)}
 h3.py-sec{font-size:14px;margin:14px 0 6px;color:var(--navy)}
+.py-split{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:0;margin:-4px 0}
+.py-l{padding-right:20px;border-right:1px solid var(--line);display:flex;flex-direction:column}.py-r{padding-left:20px;display:flex;flex-direction:column;min-width:0}
+.py-lb{display:block;font-size:13px;color:var(--ink2);font-weight:600;margin:12px 0 5px}.py-l>.py-lb:first-child,.py-r>.py-lb:first-child{margin-top:0}
+.py-l input,.py-l select{width:100%}.py-l .bad,.py-amtbox.bad{border-color:#d9534f}
+.py-amtbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:12px;padding:4px 8px 4px 14px;background:#fff}
+.py-amtbox input{border:none!important;box-shadow:none!important;font-size:26px;font-weight:700;height:48px;padding:0;flex:1;min-width:0;background:transparent}
+.py-cur{font-size:12px;font-weight:600;color:var(--ink2);background:#f1f3f6;border:none;border-radius:8px;padding:4px 8px;width:auto!important;height:auto}
+.py-g12{display:grid;grid-template-columns:1fr 2fr;gap:10px}.py-g12.one{grid-template-columns:1fr}
+.py-big{font-size:26px;font-weight:700;margin:4px 0 8px}
+.py-l small.err,.py-r small.err{display:block;min-height:0;color:#c0392b;font-size:12px;margin-top:3px}
+.py-warn{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#8a5a00;background:#fff7e6;border-radius:8px;padding:6px 10px;margin-top:8px}
+.py-date{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px}
+.py-voidzone{margin-top:auto;padding-top:18px}.py-voidzone input{width:100%}.linkbtn.neg{color:#c0392b}
+.py-custline{display:flex;align-items:center;gap:8px;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}.py-custline b{font-weight:700}
+.py-bills{max-height:min(46vh,420px);overflow:auto;border:1px solid var(--line);border-radius:10px}.py-bills .alloc-tbl{margin:0}.py-bills thead th{position:sticky;top:0;background:#fafbfc;z-index:1}
+.py-sum{display:flex;align-items:center;gap:22px;flex:1;flex-wrap:wrap}.py-si small{display:block;font-size:11.5px;color:var(--ink3)}.py-si b{font-size:15px;font-weight:700}
+.py-fee{width:100px!important;height:30px}.py-nobill{font-size:13px}.py-ferr{color:#c0392b;font-size:12.5px;max-width:280px}
+.py-bar{display:flex;align-items:center;gap:8px;min-width:110px}.py-bar-t{flex:1;height:8px;border-radius:6px;background:#edf0f4;overflow:hidden}.py-bar-t i{display:block;height:100%;background:#3b82f6;border-radius:6px}.py-bar-t i.full{background:#16a34a}.py-bar small{font-size:12px;font-weight:600;min-width:34px;text-align:right}
+.py-sec-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.py-sec-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.py-sec-h h3{margin:0;font-size:16px}.py-sec-h .date-chips{display:flex;gap:6px;align-items:center}
+.py-pend-note{margin-bottom:10px;width:100%}
+.py-day-foot{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+.py-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:10px}
+.py-cu-h{display:flex;align-items:flex-start;gap:12px}.py-cu-h h2{margin:0 0 2px;font-size:22px}
+.py-cu-sum{display:flex;gap:12px;margin:14px 0 4px}.py-cu-sum>div{background:#f6f8fb;border-radius:12px;padding:10px 14px;min-width:200px}.py-cu-sum small{display:block;font-size:12px;color:var(--ink3)}.py-cu-sum b{font-size:18px;font-weight:700;margin-right:10px}
+.py-ct{width:100%}.py-ct tr.clickable{cursor:pointer}.py-ct tr.clickable:hover td{background:#f8fafc}.py-ct td small.d{display:block;font-size:11.5px}
+.py-xrow td{background:#fbfcfe}.py-expand{display:flex;flex-direction:column;gap:6px;padding:4px 6px 6px 22px}.py-mini>div,.py-mini-row{display:flex;gap:10px;align-items:center;font-size:13px}
+.py-rep-tb{gap:10px;align-items:center}
+@media (max-width:900px){.py-split{grid-template-columns:1fr}.py-l{border-right:none;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}.py-r{padding-left:0;padding-top:14px}}
+.alloc-tbl td.nw,.py-ct td.nw{white-space:nowrap}.py-bills .alloc-tbl td{vertical-align:middle}
