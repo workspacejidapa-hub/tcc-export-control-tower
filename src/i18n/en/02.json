@@ -767,6 +767,9 @@
     "payThis": "Record payment",
     "cuRowHelp": "Click a row to see payments for that PI",
     "receivedFrom": "Money received from this customer ({n})",
-    "viewEdit": "View / edit"
+    "viewEdit": "View / edit",
+    "rateAt": "as at receipt date",
+    "rateTxt": "1 USD = {r} THB",
+    "rateDateTxt": "as at {d}"
   }
 }
