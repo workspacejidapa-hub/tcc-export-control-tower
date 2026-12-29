@@ -342,3 +342,4 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .py-ov-tfoot{display:flex;align-items:center;gap:10px;margin-top:8px}small.d.neg{color:#c0392b}
 .py-tiles{margin-top:14px}.rd-card.bc-unpaid{--cc:#e9b949;border-top-color:#e9b949}.rd-card.bc-paid{--cc:#2f9e6a;border-top-color:#2f9e6a}.rd-card.bc-cancelled{--cc:#9aa5b4;border-top-color:#9aa5b4}
 .py-tiles .py-pi-u{font-size:14px;color:inherit;font-weight:600}.py-tiles .py-tile-a{font-size:12.5px;color:var(--ink3)}.py-tiles .py-tile-a b{font-size:12.5px;font-variant-numeric:tabular-nums}
+.py-manual{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.py-cu-cr{margin-top:10px}
