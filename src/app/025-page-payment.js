@@ -33,7 +33,7 @@
     var pyRcToRow = (c, credit) => [c.id, c.date, c.remitter, c.code || "", c.cur, c.amount, c.rate == null ? "" : c.rate, c.hint || "", c.allocs.map((a) => a.pi + "=" + pyR2(a.amt)).join("; "), pyR2(c.allocs.reduce((s, a) => s + a.amt, 0)), c.fee || 0, pyR2(credit), c.by || "", c.note || "", c.at || "", c.cust || "", c.void ? "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01" : "", c.voidReason || "", c.acc || "", c.bankRef || ""];
     async function pyLoadSheets() {
       let [a, b, c] = await Promise.all([zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabInv}'!A2:N12000` }), zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabRc}'!A2:T5000` }), zo("get_values", { spreadsheetId: pyBOOK, range: `'${pyTabLog}'!A2:H8000` })]);
-      return { inv: pyVals(a).filter((r) => r[0]).map(pyRowToInv), rc: pyVals(b).map(pyRowToRc).filter((x) => x.id), sent: pySentFromLog(pyVals(c)) };
+      return { inv: pyVals(a).filter((r) => r[0]).map(pyRowToInv), rc: pyVals(b).map(pyRowToRc).filter((x) => x.id), sent: pySentFromLog(pyVals(c)), edits: pyEditsFromLog(pyVals(c)) };
     }
     function pyDemoBuild(data) {
       let saved = null;
@@ -79,6 +79,21 @@
         m[k.slice(pyRepKey("").length)] = { at: r[0], by: r[6], sig: r[7] || "" };
       }
       return m;
+    }
+    var pyEditWord = "\u0E41\u0E01\u0E49\u0E44\u0E02\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19";
+    function pyEditsFromLog(rows) {
+      let m = {};
+      for (let r of rows) r[2] === pyEditWord && r[1] && (m[r[1]] = [...m[r[1]] || [], { at: r[0], by: r[6], before: r[3] || "", after: r[4] || "" }]);
+      return m;
+    }
+    function pyEditDiff(before, after) {
+      let a = String(before).split(" | "), b = String(after).split(" | "), out = [], strip = (x) => String(x || "").replace(/^(rate|fee|acc|ref) /, "");
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        if (i >= a.length || i >= b.length) continue;
+        let x = strip(a[i]), y = strip(b[i]);
+        x !== y && out.push({ f: i, a: x, b: y });
+      }
+      return out;
     }
     var pyHash = (s) => {
       let h = 5381;
@@ -139,11 +154,11 @@
     }
     var pyCtx = (0, pyR.createContext)(null), pyUse = () => (0, pyR.useContext)(pyCtx);
     function pyProvider({ children: kids }) {
-      let { data, user, toast } = de(), { t } = J(), demo = pyIsDemo(), [st, setSt] = (0, pyR.useState)({ loading: true, inv: [], rc: [], sent: {}, err: null }), today = ne(), ini = String((user == null ? void 0 : user.name) || "XX").split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase() || "XX";
+      let { data, user, toast } = de(), { t } = J(), demo = pyIsDemo(), [st, setSt] = (0, pyR.useState)({ loading: true, inv: [], rc: [], sent: {}, edits: {}, err: null }), today = ne(), ini = String((user == null ? void 0 : user.name) || "XX").split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase() || "XX";
       let load = (0, pyR.useCallback)(async () => {
         if (pyIsDemo()) {
           let d = pyDemoBuild(data);
-          setSt((s) => ({ loading: false, err: null, sent: s.sent || {}, ...d }));
+          setSt((s) => ({ loading: false, err: null, sent: s.sent || {}, edits: s.edits || {}, ...d }));
           return;
         }
         setSt((s) => ({ ...s, loading: true, err: null }));
@@ -159,7 +174,16 @@
       }, [load]);
       let model = (0, pyR.useMemo)(() => pyModel(data, st.inv, st.rc, today), [data, st.inv, st.rc, today]);
       let log = async (rows) => {
-        if (pyIsDemo() || !rows.length) return;
+        if (!rows.length) return;
+        if (pyIsDemo()) {
+          let ed = rows.filter((r) => r[2] === pyEditWord);
+          ed.length && setSt((s) => {
+            let m = { ...s.edits || {} };
+            for (let r of ed) m[r[1]] = [...m[r[1]] || [], { at: r[0], by: r[6], before: r[3] || "", after: r[4] || "" }];
+            return { ...s, edits: m };
+          });
+          return;
+        }
         try {
           await zo("append_values", { spreadsheetId: pyBOOK, range: `'${pyTabLog}'!A1`, values: rows });
         } catch {
@@ -177,7 +201,7 @@
           return c.void || !x ? 0 : x.left || 0;
         };
         if (pyIsDemo()) {
-          setSt((s) => ({ ...s, rc: all })), pyDemoSave(all);
+          setSt((s) => ({ ...s, rc: all })), pyDemoSave(all), await log(logRows);
           return true;
         }
         try {
