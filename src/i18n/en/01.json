@@ -794,7 +794,7 @@
     "thbDiff": "Difference THB",
     "fcdWorking": "Kept in USD as working capital — not converted, not counted in the THB difference",
     "fcdWorkingShort": "kept in USD (working capital)",
-    "salesRateLine": "Sales rate {r} THB/USD · rate date {d}",
+    "salesRateLine": "Sales rate (USD → THB) {r}, rate date {d}",
     "thbCompare": "THB expected vs THB received",
     "atSalesRate": "USD × sales rate",
     "fromBank": "as reported by bank",
