@@ -31,7 +31,7 @@
       let pct = O.exp > pyEPS ? Math.max(0, Math.min(100, Math.floor(O.rec / O.exp * 100))) : 0, bt = t("pay.baht");
       let tile = (k, amtKey, sign) => {
         let v = O.sum[k], n = O.cats[k].length;
-        return pyX("button", { key: k, type: "button", id: "ov-" + k, className: Z("py-tile", cat === k && "on"), "aria-pressed": cat === k, onClick: () => {
+        return pyX("button", { key: k, type: "button", id: "ov-" + k, className: Z("py-tile", "py-tile-" + k, cat === k && "on"), "aria-pressed": cat === k, onClick: () => {
           setCat(k), setQ(""), setAllOn(false);
         } }, pyX("span", { className: "py-tile-l" }, t("pay.ov." + k)), pyX("b", { className: "py-tile-n" }, t("pay.ov.nPI", { n })), pyX("span", { className: "py-tile-a" }, t("pay.ov." + amtKey), " ", pyX("b", { className: sign ? pySgnCls(sign * v) : "muted" }, sign ? pySgn(sign * v, bt) : Se(v, 2) + " " + bt)));
       };
