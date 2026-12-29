@@ -342,3 +342,8 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .py-queues{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;margin:-2px 0 10px}
 @media (max-width:900px){.py-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.py-ov .py-ov-3{grid-template-columns:1fr}}
 .py-ov-tfoot{display:flex;align-items:center;gap:10px;margin-top:8px}small.d.neg{color:#c0392b}
+.py-tile-unpaid,.py-tile-partial{background:#fdf6e7;border-color:#f3e2b8}.py-tile-unpaid .py-tile-l,.py-tile-partial .py-tile-l{color:#8a5a00}
+.py-tile-paid{background:#ecf7ef;border-color:#cbe8d3}.py-tile-paid .py-tile-l{color:#15803d}
+.py-tile-cancelled{background:#f3f4f6;border-color:#e3e6ea}
+.py-tile-unpaid.on,.py-tile-partial.on{border-color:#d99a1e;box-shadow:0 0 0 3px #f6e3b4}.py-tile-paid.on{border-color:#15803d;box-shadow:0 0 0 3px #cfead7}.py-tile-cancelled.on{border-color:#8a94a3;box-shadow:0 0 0 3px #e3e6ea}
+.py-tile.on{background:inherit}.py-tile-unpaid.on,.py-tile-partial.on{background:#fdf6e7}.py-tile-paid.on{background:#ecf7ef}.py-tile-cancelled.on{background:#f3f4f6}
