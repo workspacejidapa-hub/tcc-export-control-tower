@@ -807,7 +807,7 @@
       "noPick": "No PI selected",
       "errPick": "Select at least one PI, or save as waiting for sales",
       "saveBtn": "Save and apply",
-      "pendingBtn": "PI unknown, save as awaiting PI",
+      "pendingBtn": "Awaiting PI",
       "savedPending": "Saved as awaiting PI",
       "savedAdv": "Saved; excess {n} kept as advance",
       "waitSales": "Awaiting PI",
@@ -827,7 +827,9 @@
         "5": "Applied PI",
         "6": "Account",
         "7": "Bank ref"
-      }
+      },
+      "viewTitle": "Receipt {id}",
+      "history": "Edit history"
     }
   }
 }
