@@ -817,9 +817,9 @@
       "otherCust": "Different customer",
       "paidSoFar": "Received {n} ({pct}%)",
       "typeAmt": "Enter the amount or PI/REF to see likely PIs, or search",
-      "noNear": "No PI with a close amount. Search, or save as waiting for sales",
+      "noNear": "No PI with a close amount. Search, or press Awaiting PI",
       "noPick": "No PI selected",
-      "errPick": "Select at least one PI, or save as waiting for sales",
+      "errPick": "Select at least one PI, or press Awaiting PI",
       "saveBtn": "Save and apply",
       "pendingBtn": "Awaiting PI",
       "savedPending": "Saved as awaiting PI",
@@ -857,7 +857,7 @@
       "colType": "Type",
       "colStatus": "Status",
       "uaEmpty": "No unapplied money",
-      "uaHelp": "Click an awaiting-PI row to apply it; click an advance row to use it on a PI",
+      "uaHelp": "Click a row to view the receipt, then apply it from there",
       "invDate": "Invoice date",
       "cnH": "Credit notes (CN)",
       "payHist": "Payment history",
@@ -866,7 +866,14 @@
       "editThis": "Edit this receipt",
       "pickToEdit": "Choose the receipt to edit",
       "rowOpens": "Click a row to view that receipt",
-      "piRowHelp": "Click a row to see the PI and its payment history"
+      "piRowHelp": "Click a row to see the PI and its payment history",
+      "advLeft": "Advance remaining",
+      "usedFor": "Already applied",
+      "noOpenCust": "This customer has no open PI",
+      "pickToUse": "Choose the PIs to pay from the advance",
+      "s2Cr": "2. This customer's open PIs",
+      "s2subCr": "(by due date)",
+      "s2helpCr": "Tick one or more PIs and adjust each amount"
     }
   }
 }
