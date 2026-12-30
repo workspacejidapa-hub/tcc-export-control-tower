@@ -476,7 +476,7 @@
       "nobk": "No booking in system",
       "all": "All",
       "remitter": "Remitter",
-      "rate": "Rate",
+      "rate": "Exchange rate (USD → THB)",
       "rateHint": "From the bank, if given",
       "hint": "PI / REF from the bank",
       "hintHelp": "If known, the customer and invoice are picked for you",
@@ -786,7 +786,7 @@
     "receivedFrom": "Money received from this customer ({n})",
     "viewEdit": "View / edit",
     "rateAt": "as at receipt date",
-    "rateTxt": "1 USD = {r} THB",
+    "rateTxt": "{r}",
     "rateDateTxt": "as at {d}",
     "reqNote": "* required",
     "n": {
@@ -891,7 +891,11 @@
       "feeThb": "Bank fees",
       "outThb": "Outstanding (invoice rate)",
       "thbPi": "PI in baht, no FX effect",
-      "recH": "Reconciliation"
-    }
+      "recH": "Reconciliation",
+      "stAdv": "Advance remaining",
+      "stApplied": "Applied",
+      "piThbF": "Baht value per invoice"
+    },
+    "rateSmall": "Rate {r}"
   }
 }
