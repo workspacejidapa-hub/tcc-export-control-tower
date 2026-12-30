@@ -772,7 +772,9 @@
       "allMonths": "All months",
       "fxEmpty": "No items yet",
       "fxColRc": "Receipt date / No.",
-      "fxColCust": "Customer / PI"
+      "fxColCust": "Customer / PI",
+      "fxN": "from {n} applied payments",
+      "pctOf": "{n}% received of total {a}"
     },
     "waitAmt": "Awaiting amount",
     "manualCut": "Set amounts manually",
@@ -845,7 +847,17 @@
       "sumThb": "THB credited",
       "sumFcd": "Kept in FCD",
       "sumN": "Receipts",
-      "items": "items"
+      "items": "items",
+      "cDay": "Received today",
+      "cPartial": "Partially paid",
+      "cUa": "Unapplied money",
+      "cClosed": "Closed",
+      "owe": "owing",
+      "subAll": "All",
+      "colType": "Type",
+      "colStatus": "Status",
+      "uaEmpty": "No unapplied money",
+      "uaHelp": "Click an awaiting-PI row to apply it; click an advance row to use it on a PI"
     }
   }
 }
