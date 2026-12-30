@@ -859,7 +859,7 @@
       "uaEmpty": "No unapplied money",
       "uaHelp": "Click a row to view the receipt, then apply it from there",
       "invDate": "Invoice date",
-      "cnH": "Credit notes (CN)",
+      "cnH": "Adjustments (credit / debit notes)",
       "payHist": "Payment history",
       "noPayYet": "No payments yet",
       "stopEdit": "Stop editing",
@@ -879,7 +879,7 @@
       "fcdNote": "Kept in FCD {n}, not yet converted to baht",
       "piSumH": "PI summary",
       "piAmt": "PI amount per invoice",
-      "cnLess": "Credit notes ({n})",
+      "cnLess": "CN/DN adjustments ({n})",
       "paidN": "Received ({n})",
       "feeIncl": "Incl. bank fees",
       "stPaid": "Fully paid",
@@ -896,6 +896,16 @@
       "stApplied": "Applied",
       "piThbF": "Baht value per invoice"
     },
-    "rateSmall": "Rate {r}"
+    "rateSmall": "Rate {r}",
+    "unl": {
+      "h": "Credit/debit notes without a PI ({n})",
+      "help": "No PI is adjusted by these yet. Enter the PI if known, or leave blank and re-import later",
+      "doc": "Document",
+      "amt": "Amount",
+      "pi": "Adjust PI",
+      "ph": "PI no., e.g. 5100xxxxx",
+      "hint": "Note mentions {n} (not found)",
+      "notFound": "PI not found"
+    }
   }
 }
