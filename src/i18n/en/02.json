@@ -873,7 +873,25 @@
       "pickToUse": "Choose the PIs to pay from the advance",
       "s2Cr": "2. This customer's open PIs",
       "s2subCr": "(by due date)",
-      "s2helpCr": "Tick one or more PIs and adjust each amount"
+      "s2helpCr": "Tick one or more PIs and adjust each amount",
+      "advThb": "Advance {n}",
+      "waitThb": "Awaiting PI {n}",
+      "fcdNote": "Kept in FCD {n}, not yet converted to baht",
+      "piSumH": "PI summary",
+      "piAmt": "PI amount per invoice",
+      "cnLess": "Credit notes ({n})",
+      "paidN": "Received ({n})",
+      "feeIncl": "Incl. bank fees",
+      "stPaid": "Fully paid",
+      "stPartial": "Partly paid, {n} outstanding",
+      "stUnpaid": "Not yet paid",
+      "piThb": "Baht value per invoice ({r})",
+      "rcAgr": "Received, at invoice rate",
+      "rcAct": "Received, at receipt rate",
+      "feeThb": "Bank fees",
+      "outThb": "Outstanding (invoice rate)",
+      "thbPi": "PI in baht, no FX effect",
+      "recH": "Reconciliation"
     }
   }
 }
