@@ -11,7 +11,7 @@
     };
     var pyRcSummary = (c) => [c.date, c.remitter, c.cur + " " + c.amount, "rate " + (c.rate || "-"), "fee " + (c.fee || 0), c.allocs.map((a) => a.pi + "=" + a.amt).join("; "), "acc " + (c.acc || "-"), "ref " + (c.bankRef || "-")].join(" | ");
     function pyImport({ onClose }) {
-      let { t, fmtDate } = J(), { toast } = de(), P = pyUse(), ref = (0, pyR.useRef)(null), [prev, setPrev] = (0, pyR.useState)(null), [busy, setBusy] = (0, pyR.useState)(false), [err, setErr] = (0, pyR.useState)("");
+      let { t, fmtDate } = J(), { toast } = de(), P = pyUse(), ref = (0, pyR.useRef)(null), [prev, setPrev] = (0, pyR.useState)(null), [busy, setBusy] = (0, pyR.useState)(false), [err, setErr] = (0, pyR.useState)(""), [links, setLinks] = (0, pyR.useState)({});
       let pick = async (file) => {
         setErr(""), setBusy(true);
         try {
@@ -20,6 +20,7 @@
           let byNo = new Map(P.inv.map((v) => [v.no, v])), add = [], chg = [], same = 0, stamp = ne();
           for (let v of res.items) {
             let o = byNo.get(v.no);
+            o && v.main === "?" && o.main !== "?" && (v.main = o.main, res.unlinked = res.unlinked.filter((x) => x.no !== v.no));
             o ? o.amt !== v.amt || o.main !== v.main || o.code !== v.code ? chg.push({ o, v }) : same++ : add.push(v);
           }
           let fileNos = new Set(res.items.map((v) => v.no)), short = !res.from || Ce(res.to, res.from) < 20, missing = short ? [] : P.inv.filter((v) => v.date >= res.from && v.date <= res.to && !fileNos.has(v.no));
@@ -32,20 +33,31 @@
       let confirm = async () => {
         setBusy(true);
         let map = new Map(P.inv.map((v) => [v.no, v]));
+        let okPi = (x) => !!x && (P.model.pis.has(x) || prev.items.some((v) => v.no === x && v.main === x));
+        for (let u of prev.unlinked) {
+          let x = (links[u.no] || "").trim();
+          if (okPi(x)) {
+            let tgt = prev.add.find((v) => v.no === u.no) || (prev.chg.find((c) => c.v.no === u.no) || {}).v;
+            tgt ? tgt.main = x : prev.chg.push({ o: map.get(u.no), v: { ...map.get(u.no), main: x } });
+          }
+        }
         for (let v of prev.add) map.set(v.no, { ...v, at: prev.stamp });
         for (let { o, v } of prev.chg) map.set(v.no, { ...v, at: prev.stamp });
         let merged = [...map.values()].sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.no.localeCompare(b.no)), logs = [[Pe(), "\u0E19\u0E33\u0E40\u0E02\u0E49\u0E32\u0E44\u0E1F\u0E25\u0E4C Invoice", "\u0E40\u0E1E\u0E34\u0E48\u0E21 " + prev.add.length + " \u0E41\u0E01\u0E49 " + prev.chg.length, "", "", prev.name, P.user.name, prev.missing.length ? "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E43\u0E19\u0E44\u0E1F\u0E25\u0E4C\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14: " + prev.missing.map((v) => v.no).slice(0, 50).join(", ") : ""], ...prev.chg.map(({ o, v }) => [Pe(), v.no, "\u0E22\u0E2D\u0E14\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19", o.amt, v.amt, prev.name, P.user.name, ""])];
         let ok = await P.saveInvoices(merged, logs);
         setBusy(false), ok && (toast(t("pay.impDone", { a: prev.add.length, c: prev.chg.length })), onClose());
       };
-      let foot = pyF(pyX(ie, { icon: "x", onClick: onClose }, t("common.cancel")), prev && pyX(ie, { kind: "primary", icon: "check", id: "imp-ok", disabled: busy || !prev.add.length && !prev.chg.length, onClick: confirm }, busy ? t("pay.saving") : t("pay.impConfirm")));
+      let foot = pyF(pyX(ie, { icon: "x", onClick: onClose }, t("common.cancel")), prev && pyX(ie, { kind: "primary", icon: "check", id: "imp-ok", disabled: busy || !prev.add.length && !prev.chg.length && !Object.values(links).some((x) => x && x.trim()), onClick: confirm }, busy ? t("pay.saving") : t("pay.impConfirm")));
       return pyX(rt, { open: true, size: "lg", onClose, title: t("pay.import"), sub: t("pay.impSub"), footer: foot }, pyX("input", { ref, type: "file", accept: ".xlsx,.csv", style: { display: "none" }, id: "imp-file", onChange: (e) => {
         var _a;
         return ((_a = e.target.files) == null ? void 0 : _a[0]) && pick(e.target.files[0]);
       } }), !prev ? pyX("div", { className: "py-drop" }, pyX(ie, { icon: "upload", id: "imp-pick", disabled: busy, onClick: () => {
         var _a;
         return (_a = ref.current) == null ? void 0 : _a.click();
-      } }, busy ? t("loading.reading") : t("pay.impPick")), pyX("p", { className: "fine" }, t("pay.impHelp")), err && pyX(Nt, { kind: "err" }, err)) : pyX("div", { className: "py-prev" }, pyX("p", null, pyX("b", null, prev.name), " ", pyX("span", { className: "muted" }, t("pay.impRange", { a: fmtDate(prev.from), b: fmtDate(prev.to), n: prev.items.length }))), pyX("div", { className: "pp-nums" }, pyX("div", null, pyX("small", null, t("pay.impAdd")), pyX("b", { className: "pos" }, prev.add.length)), pyX("div", null, pyX("small", null, t("pay.impChg")), pyX("b", { className: prev.chg.length ? "amber" : "" }, prev.chg.length)), pyX("div", null, pyX("small", null, t("pay.impSame")), pyX("b", null, prev.same)), pyX("div", null, pyX("small", null, t("pay.impMissing")), pyX("b", { className: prev.missing.length ? "neg" : "" }, prev.missing.length))), prev.chg.length > 0 && pyF(pyX("h4", { className: "mini-h" }, t("pay.impChg")), pyX("table", { className: "cmp-tbl" }, pyX("tbody", null, prev.chg.slice(0, 30).map(({ o, v }) => pyX("tr", { key: v.no }, pyX("td", { className: "mono" }, v.no), pyX("td", null, v.cust), pyX("td", { className: "r" }, pyMoney(o.cur, o.amt), " \u2192 ", pyX("b", null, pyMoney(v.cur, v.amt)))))))), prev.short && pyX("p", { className: "fine" }, t("pay.impShort")), prev.missing.length > 0 && pyF(pyX("h4", { className: "mini-h" }, t("pay.impMissing")), pyX("p", { className: "fine" }, t("pay.impMissingHelp")), pyX("table", { className: "cmp-tbl" }, pyX("tbody", null, prev.missing.slice(0, 30).map((v) => pyX("tr", { key: v.no }, pyX("td", { className: "mono" }, v.no), pyX("td", null, v.cust), pyX("td", null, fmtDate(v.date)), pyX("td", { className: "r" }, pyMoney(v.cur, v.amt))))))), pyX("p", { className: "fine" }, t("pay.impKeep")), pyX("button", { type: "button", className: "linkbtn", onClick: () => setPrev(null) }, t("pay.impOther"))));
+      } }, busy ? t("loading.reading") : t("pay.impPick")), pyX("p", { className: "fine" }, t("pay.impHelp")), err && pyX(Nt, { kind: "err" }, err)) : pyX("div", { className: "py-prev" }, pyX("p", null, pyX("b", null, prev.name), " ", pyX("span", { className: "muted" }, t("pay.impRange", { a: fmtDate(prev.from), b: fmtDate(prev.to), n: prev.items.length }))), pyX("div", { className: "pp-nums" }, pyX("div", null, pyX("small", null, t("pay.impAdd")), pyX("b", { className: "pos" }, prev.add.length)), pyX("div", null, pyX("small", null, t("pay.impChg")), pyX("b", { className: prev.chg.length ? "amber" : "" }, prev.chg.length)), pyX("div", null, pyX("small", null, t("pay.impSame")), pyX("b", null, prev.same)), pyX("div", null, pyX("small", null, t("pay.impMissing")), pyX("b", { className: prev.missing.length ? "neg" : "" }, prev.missing.length))), prev.unlinked.length > 0 && pyX("div", { className: "py-unl" }, pyX("h4", null, t("pay.unl.h", { n: prev.unlinked.length })), pyX("p", { className: "fine" }, t("pay.unl.help")), pyX("table", { className: "tbl" }, pyX("thead", null, pyX("tr", null, pyX("th", null, t("pay.unl.doc")), pyX("th", null, t("fields.customer")), pyX("th", { className: "r" }, t("pay.unl.amt")), pyX("th", null, t("fields.note")), pyX("th", null, t("pay.unl.pi")))), pyX("tbody", null, prev.unlinked.map((u) => {
+          let x = (links[u.no] || "").trim(), bad = x && !(P.model.pis.has(x) || prev.items.some((v) => v.no === x && v.main === x));
+          return pyX("tr", { key: u.no }, pyX("td", { className: "mono" }, u.no, pyX("small", { className: "d muted" }, u.type)), pyX("td", null, u.cust), pyX("td", { className: "r num" }, pySgn(u.amt, u.cur)), pyX("td", { className: "small" }, u.note || "\u2014", u.hint && pyX("small", { className: "d muted" }, t("pay.unl.hint", { n: u.hint }))), pyX("td", null, pyX("input", { className: Z("unl-in mono", bad && "bad"), placeholder: t("pay.unl.ph"), value: links[u.no] || "", onChange: (e) => setLinks({ ...links, [u.no]: e.target.value }) }), bad && pyX("small", { className: "d neg" }, t("pay.unl.notFound"))));
+        })))), prev.chg.length > 0 && pyF(pyX("h4", { className: "mini-h" }, t("pay.impChg")), pyX("table", { className: "cmp-tbl" }, pyX("tbody", null, prev.chg.slice(0, 30).map(({ o, v }) => pyX("tr", { key: v.no }, pyX("td", { className: "mono" }, v.no), pyX("td", null, v.cust), pyX("td", { className: "r" }, pyMoney(o.cur, o.amt), " \u2192 ", pyX("b", null, pyMoney(v.cur, v.amt)))))))), prev.short && pyX("p", { className: "fine" }, t("pay.impShort")), prev.missing.length > 0 && pyF(pyX("h4", { className: "mini-h" }, t("pay.impMissing")), pyX("p", { className: "fine" }, t("pay.impMissingHelp")), pyX("table", { className: "cmp-tbl" }, pyX("tbody", null, prev.missing.slice(0, 30).map((v) => pyX("tr", { key: v.no }, pyX("td", { className: "mono" }, v.no), pyX("td", null, v.cust), pyX("td", null, fmtDate(v.date)), pyX("td", { className: "r" }, pyMoney(v.cur, v.amt))))))), pyX("p", { className: "fine" }, t("pay.impKeep")), pyX("button", { type: "button", className: "linkbtn", onClick: () => setPrev(null) }, t("pay.impOther"))));
     }
     function pyDate(x) {
       let s = String(x == null ? "" : x).trim();
@@ -88,11 +100,22 @@
         }
         items.push({ no, main, type, code: String(r[cA] == null ? "" : r[cA]).trim().replace(/\.0$/, ""), cust: String(r[cN] == null ? "" : r[cN]).trim(), date: pyDate(r[cD]), ref, month, cur: rate ? "USD" : "THB", amt: pyR2(pyNum(r[cM])), rate, rateDate: pyDate(r[cE]), note: comm, at: "" });
       }
+      let byNo = new Map(items.map((v) => [v.no, v])), unlinked = [];
+      for (let v of items) {
+        let m2 = v.no.match(/^(\d{6,})(CN|IN)$/i), base = m2 && byNo.get(m2[1]);
+        base && base.main !== base.no && (v.main = base.main, v.type = m2[2].toUpperCase() === "IN" ? "\u0E01\u0E25\u0E31\u0E1A\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23 CN" : v.type);
+        if (/^5[89]/.test(v.no) && v.main === v.no) {
+          let hint = (v.note.match(/5\d{8}/) || [""])[0];
+          hint && byNo.has(hint) && byNo.get(hint).main === hint ? v.main = hint : (v.main = "?", v.hint = hint, unlinked.push(v));
+          v.type = v.amt < 0 ? "\u0E25\u0E14\u0E2B\u0E19\u0E35\u0E49" : "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E19\u0E35\u0E49";
+        }
+        /^53/.test(v.no) && v.main !== v.no && !byNo.has(v.main) && !/IN$/i.test(v.no) && (unlinked.push(v), v.hint = v.main, v.main = "?");
+      }
       let cur = new Map();
       for (let v of items) v.no === v.main && cur.set(v.main, v.cur);
       for (let v of items) cur.has(v.main) && (v.cur = cur.get(v.main));
       let ds = items.map((v) => v.date).filter(Boolean).sort();
-      return { items, from: ds[0] || "", to: ds[ds.length - 1] || "" };
+      return { items, unlinked, from: ds[0] || "", to: ds[ds.length - 1] || "" };
     }
     function pyRepRows(P, d, keep) {
       let M = P.model, out = [];
