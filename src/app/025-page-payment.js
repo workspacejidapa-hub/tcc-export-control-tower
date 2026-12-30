@@ -104,6 +104,7 @@
     function pyModel(data, inv, rc, today) {
       let pis = new Map();
       for (let v of inv) {
+        if (!v.main || v.main === "?") continue;
         let p = pis.get(v.main);
         p || (p = { pi: v.main, rows: [], net: 0, cur: v.cur, code: v.code, cust: v.cust, ref: "", date: v.date }, pis.set(v.main, p)), p.rows.push(v), p.net += v.amt, v.no === v.main && (p.cur = v.cur, p.ref = v.ref || p.ref, p.date = v.date || p.date, p.code = v.code || p.code, p.cust = v.cust || p.cust);
       }
