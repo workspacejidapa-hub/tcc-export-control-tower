@@ -1,6 +1,6 @@
     var pyRateTxt = (t, fmtDate, p) => {
       let ag = p.cur === "THB" ? null : pyAgr(p), m = p.rows.find((v) => v.no === p.pi) || p.rows[0];
-      return p.cur === "THB" ? "" : ag ? t("pay.rateTxt", { r: ag.toFixed(4) }) + (m && m.rateDate ? " " + t("pay.rateDateTxt", { d: fmtDate(String(m.rateDate).slice(0, 10)) }) : "") : t("pay.noRate");
+      return p.cur === "THB" ? "" : ag ? t("pay.rateSmall", { r: ag.toFixed(4) }) + (m && m.rateDate ? " " + t("pay.rateDateTxt", { d: fmtDate(String(m.rateDate).slice(0, 10)) }) : "") : t("pay.noRate");
     };
     var pyCat = (p) => p.cancelled ? "cancelled" : p.out <= pyEPS ? "paid" : p.paid > pyEPS ? "partial" : "unpaid";
     var pySgn = (n, unit) => (n > pyEPS ? "+" : n < -pyEPS ? "\u2212" : "") + Se(Math.abs(n), 2) + (unit ? " " + unit : "");
