@@ -422,3 +422,4 @@ b.pos,span.pos,.pos b{color:#15803d}b.neg,span.neg,small.neg,.neg{color:#c0392b}
 .py-ov-fx{display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:6px 10px;margin:-6px -10px;cursor:pointer;font:inherit;color:inherit}.py-ov-fx:hover{background:#f7f9fb}.py-ov-fx.on{border-color:var(--navy);background:#f7f9fb}.py-ov-fx b{font-size:22px;font-variant-numeric:tabular-nums}
 .pn-chips{display:flex;gap:6px;margin-left:10px}
 @media (max-width:1100px){.pn-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pv-cn{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}.pv-tot td{border-top:2px solid var(--line2)}
