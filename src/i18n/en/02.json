@@ -857,7 +857,16 @@
       "colType": "Type",
       "colStatus": "Status",
       "uaEmpty": "No unapplied money",
-      "uaHelp": "Click an awaiting-PI row to apply it; click an advance row to use it on a PI"
+      "uaHelp": "Click an awaiting-PI row to apply it; click an advance row to use it on a PI",
+      "invDate": "Invoice date",
+      "cnH": "Credit notes (CN)",
+      "payHist": "Payment history",
+      "noPayYet": "No payments yet",
+      "stopEdit": "Stop editing",
+      "editThis": "Edit this receipt",
+      "pickToEdit": "Choose the receipt to edit",
+      "rowOpens": "Click a row to view that receipt",
+      "piRowHelp": "Click a row to see the PI and its payment history"
     }
   }
 }
